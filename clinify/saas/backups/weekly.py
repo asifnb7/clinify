@@ -141,6 +141,60 @@ def run_bench_backup(
     )
 
 
+def run_tenant_excel_export(
+    site: str,
+    output_path: str | Path,
+) -> dict[str, Any]:
+    """Export tenant Excel data inside the target site's Frappe context."""
+    if not site_exists(site):
+        raise ValueError(f"Frappe site does not exist: {site}")
+
+    destination = Path(output_path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+
+    command = [
+        "bench",
+        "--site",
+        site,
+        "execute",
+        "clinify.saas.backups.excel.export_tenant_excel",
+        "--kwargs",
+        json.dumps({"output_path": str(destination)}),
+    ]
+
+    result = subprocess.run(
+        command,
+        cwd=BENCH_ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+
+    if result.returncode != 0:
+        raise RuntimeError(
+            "Tenant Excel export failed for "
+            f"{site}.\n"
+            f"stdout:\n{result.stdout}\n"
+            f"stderr:\n{result.stderr}"
+        )
+
+    try:
+        export_result = json.loads(result.stdout.strip())
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(
+            "Tenant Excel export returned invalid JSON for "
+            f"{site}.\nstdout:\n{result.stdout}"
+        ) from exc
+
+    if not destination.exists() or destination.stat().st_size == 0:
+        raise RuntimeError(
+            "Tenant Excel export reported success but the workbook "
+            f"is missing or empty: {destination}"
+        )
+
+    return export_result
+
+
 def build_manifest(
     *,
     site: str,
@@ -328,7 +382,10 @@ def run_weekly_tenant_backup(
         excel_path = work_dir / f"clinic-data-{site}.xlsx"
 
         # export_tenant_excel operates against the current Frappe site.
-        excel_result = export_tenant_excel(excel_path)
+        excel_result = run_tenant_excel_export(
+            site=site,
+            output_path=excel_path,
+        )
 
         if not excel_path.exists() or excel_path.stat().st_size == 0:
             raise RuntimeError(
