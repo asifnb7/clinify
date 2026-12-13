@@ -265,14 +265,14 @@
       "label": "Enable Prescription Footer"
     },
     {
-      "default": "Powered by Clinify",
+      "default": "Powered by Clovel",
       "fieldname": "print_footer_mode",
       "fieldtype": "Select",
       "label": "Prescription Footer Type",
-      "options": "None\nPowered by Clinify\nCustom Message"
+      "options": "None\nPowered by Clovel\nCustom Message"
     },
     {
-      "default": "Powered by Clinify",
+      "default": "Powered by Clovel",
       "description": "Used when Prescription Footer Type is Custom Message. Text is escaped when printed.",
       "fieldname": "print_footer_text",
       "fieldtype": "Data",
@@ -303,14 +303,14 @@
       "label": "Enable Invoice Footer"
     },
     {
-      "default": "Powered by Clinify",
+      "default": "Powered by Clovel",
       "fieldname": "invoice_footer_mode",
       "fieldtype": "Select",
       "label": "Invoice Footer Type",
-      "options": "None\nPowered by Clinify\nCustom Message"
+      "options": "None\nPowered by Clovel\nCustom Message"
     },
     {
-      "default": "Powered by Clinify",
+      "default": "Powered by Clovel",
       "description": "Used when Invoice Footer Type is Custom Message. Text is escaped when printed.",
       "fieldname": "invoice_footer_text",
       "fieldtype": "Data",

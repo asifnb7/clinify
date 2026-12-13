@@ -1,5 +1,19 @@
 app_name = "clinify"
-app_title = "Clinify"
+
+# Frappe SMTP may prefer an unreachable IPv6 route on this environment.
+# Load Clinify IPv4 compatibility before any outgoing email is sent.
+from clinify.email_ipv4 import install as _install_smtp_ipv4
+
+
+def _install_smtp_ipv4_before_job(**kwargs):
+    _install_smtp_ipv4()
+
+
+before_job = [
+    "clinify.hooks._install_smtp_ipv4_before_job",
+]
+
+app_title = "Clovel"
 app_publisher = "Salniz Technologies"
 app_description = "Healthcare, Simplified"
 app_email = "salniz.info@gmail.com"
@@ -64,6 +78,7 @@ app_include_js = [
     "/assets/clinify/js/tenant_security.js",
     "/assets/clinify/js/clinify_logout.js",
     "/assets/clinify/js/tenant_branding.js",
+    "/assets/clinify/js/account_navigation.js",
 ]
 
 jinja = {

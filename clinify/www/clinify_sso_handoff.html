@@ -1,6 +1,6 @@
 {% extends "templates/web.html" %}
 
-{% block title %}Continuing to your Clinify site{% endblock %}
+{% block title %}Continuing to your Clovel site{% endblock %}
 
 {% block page_content %}
 <meta name="referrer" content="no-referrer">
@@ -17,7 +17,7 @@
     const reference = params.get("reference");
 
     if (!reference) {
-        document.body.innerText = "Clinify sign-in unavailable: invalid handoff.";
+        document.body.innerText = "Clovel sign-in unavailable: invalid handoff.";
         return;
     }
 
@@ -36,6 +36,6 @@
 </script>
 
 <noscript>
-    <p>JavaScript is required to continue signing in to Clinify.</p>
+    <p>JavaScript is required to continue signing in to Clovel.</p>
 </noscript>
 {% endblock %}

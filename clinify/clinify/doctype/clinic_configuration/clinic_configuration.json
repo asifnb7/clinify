@@ -99,7 +99,7 @@
       "label": "Primary Brand Colour"
     },
     {
-      "default": "Powered by Clinify",
+      "default": "Powered by Clovel",
       "description": "Shown below printed documents. Clinify controls its position and appearance.",
       "fieldname": "platform_attribution_text",
       "fieldtype": "Data",

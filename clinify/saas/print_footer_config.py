@@ -3,8 +3,8 @@
 PRINT_FOOTER_SITE_CONFIG_KEY = "CLINIFY_PRINT_FOOTER_CONFIG"
 
 DEFAULT_FOOTER = {
-	"mode": "Powered by Clinify",
-	"text": "Powered by Clinify",
+	"mode": "Powered by Clovel",
+	"text": "Powered by Clovel",
 	"alignment": "Center",
 	"bold": True,
 	"enabled": True,
@@ -15,7 +15,7 @@ DEFAULT_PRINT_FOOTER_CONFIG = {
 	"invoice": dict(DEFAULT_FOOTER),
 }
 
-FOOTER_MODES = {"None", "Powered by Clinify", "Custom Message", "Custom"}
+FOOTER_MODES = {"None", "Powered by Clovel", "Custom Message", "Custom"}
 FOOTER_ALIGNMENTS = {"Left", "Center", "Right"}
 
 
@@ -32,19 +32,25 @@ def _as_bool(value, default):
 def _normalize_footer(value, enabled_default=True):
 	config = value if isinstance(value, dict) else {}
 	mode = config.get("mode")
-	if not isinstance(mode, str) or mode.strip() not in FOOTER_MODES:
+	if not isinstance(mode, str):
 		mode = DEFAULT_FOOTER["mode"]
 	else:
 		mode = mode.strip()
+		if mode in {"Powered by Clinify", "Powered by Clinue"}:
+			mode = DEFAULT_FOOTER["mode"]
+		elif mode not in FOOTER_MODES:
+			mode = DEFAULT_FOOTER["mode"]
 	if mode == "Custom":
 		mode = "Custom Message"
 
 	text = config.get("text")
 	text = text.strip() if isinstance(text, str) else ""
-	if mode == "Powered by Clinify":
-		text = "Powered by Clinify"
+	if text in {"Powered by Clinify", "Powered by Clinue"}:
+		text = DEFAULT_FOOTER["text"]
+	if mode == DEFAULT_FOOTER["mode"]:
+		text = DEFAULT_FOOTER["text"]
 	elif mode == "Custom Message" and not text:
-		text = "Powered by Clinify"
+		text = DEFAULT_FOOTER["text"]
 	elif mode == "None":
 		text = ""
 
@@ -118,9 +124,9 @@ def tenant_fields_from_legacy_footer(legacy):
 	if position not in FOOTER_ALIGNMENTS:
 		position = "Center"
 
-	if text == "Powered by Clinify" or not text:
-		mode = "Powered by Clinify"
-		text = "Powered by Clinify"
+	if text in {"Powered by Clinify", "Powered by Clinue"} or not text:
+		mode = "Powered by Clovel"
+		text = "Powered by Clovel"
 	else:
 		mode = "Custom Message"
 

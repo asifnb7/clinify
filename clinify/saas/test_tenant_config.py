@@ -6,6 +6,10 @@ from clinify.medicine_catalogue_sync import (
     EnvironmentTenantSyncCredentialProvider,
 )
 from clinify.saas import orchestrator, sso
+from clinify.saas.print_footer_config import (
+    normalize_print_footer_config,
+    tenant_fields_from_legacy_footer,
+)
 
 
 SITE = "acme.localhost"
@@ -31,6 +35,34 @@ def control_setting(local_development=None):
 
 
 class TestTenantConfigPropagation(unittest.TestCase):
+    def test_legacy_footer_defaults_are_rebranded_without_overwriting_custom_text(self):
+        config = normalize_print_footer_config(
+            {
+                "prescription": {
+                    "mode": "Powered by Clinify",
+                    "text": "Powered by Clinify",
+                },
+                "invoice": {
+                    "mode": "Custom Message",
+                    "text": "Powered by Northside Clinic",
+                },
+            }
+        )
+        self.assertEqual(config["prescription"]["mode"], "Powered by Clovel")
+        self.assertEqual(config["prescription"]["text"], "Powered by Clovel")
+        self.assertEqual(config["invoice"]["text"], "Powered by Northside Clinic")
+
+        legacy_fields = tenant_fields_from_legacy_footer(
+            {"platform_attribution_text": "Powered by Clinify"}
+        )
+        legacy_clinue_fields = tenant_fields_from_legacy_footer(
+            {"platform_attribution_text": "Powered by Clinue"}
+        )
+        self.assertEqual(legacy_fields["print_footer_mode"], "Powered by Clovel")
+        self.assertEqual(legacy_fields["print_footer_text"], "Powered by Clovel")
+        self.assertEqual(legacy_clinue_fields["print_footer_mode"], "Powered by Clovel")
+        self.assertEqual(legacy_clinue_fields["print_footer_text"], "Powered by Clovel")
+
     def test_site_creation_defers_app_installation(self):
         with patch.object(orchestrator, "_site_exists", return_value=False), patch.object(
             orchestrator, "_run_bench"
@@ -73,8 +105,8 @@ class TestTenantConfigPropagation(unittest.TestCase):
         self.assertEqual(footer_call[:4], ["--site", SITE, "set-config", "CLINIFY_PRINT_FOOTER_CONFIG"])
         self.assertEqual(footer_call[-1], "--parse")
         projection = ast.literal_eval(footer_call[4])
-        self.assertEqual(projection["prescription"]["mode"], "Powered by Clinify")
-        self.assertEqual(projection["invoice"]["mode"], "Powered by Clinify")
+        self.assertEqual(projection["prescription"]["mode"], "Powered by Clovel")
+        self.assertEqual(projection["invoice"]["mode"], "Powered by Clovel")
 
     def test_the_signing_secret_is_never_propagated(self):
         calls = []
@@ -157,7 +189,7 @@ class TestTenantConfigPropagation(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         self.assertEqual(calls[0][3], "CLINIFY_PRINT_FOOTER_CONFIG")
         projection = ast.literal_eval(calls[0][4])
-        self.assertEqual(projection["prescription"]["text"], "Powered by Clinify")
+        self.assertEqual(projection["prescription"]["text"], "Powered by Clovel")
 
     def test_per_tenant_footer_projection_is_not_shared(self):
         from clinify.saas.print_footer_config import footer_config_from_tenant
@@ -177,7 +209,7 @@ class TestTenantConfigPropagation(unittest.TestCase):
             "show_footer_on_invoice": 0,
         })
 
-        self.assertEqual(tenant_a["prescription"]["text"], "Powered by Clinify")
+        self.assertEqual(tenant_a["prescription"]["text"], "Powered by Clovel")
         self.assertEqual(tenant_a["prescription"]["alignment"], "Center")
         self.assertEqual(tenant_b["prescription"]["text"], "Clinic B")
         self.assertEqual(tenant_b["prescription"]["alignment"], "Right")

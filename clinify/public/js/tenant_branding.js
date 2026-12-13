@@ -13,8 +13,8 @@
 		const item = document.createElement("li");
 		item.className = "nav-item clinify-platform-attribution";
 		item.setAttribute("role", "note");
-		item.setAttribute("aria-label", "Powered by Clinify");
-		item.textContent = "Powered by Clinify";
+		item.setAttribute("aria-label", "Powered by Clovel");
+		item.textContent = "Powered by Clovel";
 		navItems.insertBefore(item, userMenu);
 		return true;
 	}

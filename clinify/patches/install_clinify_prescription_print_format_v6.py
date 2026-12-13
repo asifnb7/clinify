@@ -69,7 +69,7 @@ def _apply_tenant_branding(html):
                 Healthcare, Simplified
             </div>'''
 	new_name = '''            <div class="clinify-name">
-                {{ frappe.utils.escape_html(clinic.clinic_name or "Clinic") }}
+                {{ frappe.utils.escape_html(clinic.clinic_name or "Clovel") }}
             </div>
 
 	            <div class="clinify-tagline">Healthcare, Simplified</div>'''
@@ -121,7 +121,7 @@ def _apply_tenant_branding(html):
 
 PRINT_HTML = _apply_tenant_branding(PRINT_HTML)
 
-EXPECTED_SHA256 = "9a183eaa1c25bb4cd93f5fdd2d066ebac0f4d8656f73b358362af21749e79356"
+EXPECTED_SHA256 = "1a7f56862903acf9366d1eef6d8e247927bc1075c350e069c2d3d2b1cd49fda1"
 
 
 def execute():

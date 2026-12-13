@@ -356,7 +356,7 @@ def _build_invoice_html():
     </div>
 
     <div class="invoice-footer">
-        Thank you for choosing {{ frappe.utils.escape_html(clinic.clinic_name or "our clinic") }}.
+        Thank you for choosing {{ frappe.utils.escape_html(clinic.clinic_name or "Clovel") }}.
     </div>
 
     <div class="signature-area">

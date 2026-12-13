@@ -138,13 +138,15 @@ def generate_tenant_id(tenant_name, subscription_start_date):
 
 class ClinifyTenant(Document):
 	def validate(self):
-		footer_modes = {"None", "Powered by Clinify", "Custom Message", "Custom"}
+		footer_modes = {"None", "Powered by Clovel", "Custom Message", "Custom"}
 		footer_alignments = {"Left", "Center", "Right"}
 
 		for prefix, title in (("print_footer", "Prescription"), ("invoice_footer", "Invoice")):
 			mode_field = "{}_mode".format(prefix)
 			if not self.get(mode_field):
-				self.set(mode_field, "Powered by Clinify")
+				self.set(mode_field, "Powered by Clovel")
+			elif self.get(mode_field) in {"Powered by Clinify", "Powered by Clinue"}:
+				self.set(mode_field, "Powered by Clovel")
 			elif self.get(mode_field) not in footer_modes:
 				frappe.throw("Select a valid {} Footer Type.".format(title))
 			elif self.get(mode_field) == "Custom":
@@ -152,7 +154,9 @@ class ClinifyTenant(Document):
 
 			text_field = "{}_text".format(prefix)
 			if self.get(text_field) is None:
-				self.set(text_field, "Powered by Clinify")
+				self.set(text_field, "Powered by Clovel")
+			elif self.get(text_field) in {"Powered by Clinify", "Powered by Clinue"}:
+				self.set(text_field, "Powered by Clovel")
 
 			alignment_field = "{}_alignment".format(prefix)
 			if not self.get(alignment_field):

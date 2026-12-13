@@ -216,7 +216,7 @@ PRINT_HTML = r"""
 
 
 <div class="clinify-header">
-    <div class="clinify-title">CLINIFY</div>
+    <div class="clinify-title">Clovel</div>
     <div class="clinify-subtitle">Healthcare, Simplified</div>
 </div>
 

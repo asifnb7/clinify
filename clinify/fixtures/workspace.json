@@ -14439,7 +14439,7 @@
   "icon": "hospital",
   "indicator_color": "green",
   "is_hidden": 0,
-  "label": "Clinify",
+  "label": "Clovel",
   "links": [
    {
     "dependencies": "",
@@ -14489,7 +14489,7 @@
   "roles": [],
   "sequence_id": 0.0,
   "shortcuts": [],
-  "title": "Clinify"
+  "title": "Clovel"
  },
  {
   "charts": [],

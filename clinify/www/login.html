@@ -14,7 +14,7 @@
 
             <div>
 
-                <h2>CLINIFY</h2>
+                <h2>Clovel</h2>
 
                 <p>Healthcare, Simplified.</p>
 
@@ -78,7 +78,7 @@ Book a demo
 
             <div class="product-card">
 
-                <h4>Clinify EMR</h4>
+                <h4>Clovel EMR</h4>
 
                 <p>Digital patient records, history and clinical workflows.</p>
 
@@ -102,7 +102,7 @@ Book a demo
 
             <div class="product-card">
 
-                <h4>Clinify Insights</h4>
+                <h4>Clovel Insights</h4>
 
                 <p>Analytics and AI reports on patient outcomes.</p>
 
@@ -120,7 +120,7 @@ Book a demo
 
                 <h2>Welcome back</h2>
 
-                <p>Sign in to your Clinify account</p>
+                <p>Sign in to your Clovel account</p>
 
 <form class="form-signin" id="clinify-login-form">
 
@@ -143,7 +143,7 @@ Book a demo
     <button class="btn btn-primary btn-login btn-block"
             type="submit">
 
-        Sign in to Clinify
+        Sign in to Clovel
 
     </button>
 
@@ -151,11 +151,50 @@ Book a demo
 
 <div class="login-links">
 
-    <a href="/update-password">Forgot password?</a>
+    <a href="#clinify-forgot">Forgot password?</a>
 
     <a href="#">Get support</a>
 
 </div>
+
+            </div>
+
+            <div id="clinify-forgot-password" style="display:none;">
+
+                <img src="/assets/clinify/images/clinify-logo.png" class="login-card-logo">
+
+                <h2>Forgot password?</h2>
+
+                <p>Enter your account email address and we'll send you a password reset link.</p>
+
+                <form id="clinify-forgot-form">
+
+                    <input
+                        type="email"
+                        id="clinify-forgot-email"
+                        class="form-control"
+                        placeholder="Email address"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <br>
+
+                    <button
+                        class="btn btn-primary btn-block"
+                        id="clinify-forgot-submit"
+                        type="submit"
+                    >
+                        Reset Password
+                    </button>
+
+                </form>
+
+                <div id="clinify-forgot-status" style="margin-top:12px;"></div>
+
+                <p style="margin-top:12px;">
+                    <a href="#login" id="clinify-forgot-back">Back to Login</a>
+                </p>
 
             </div>
 
@@ -246,6 +285,138 @@ function closeDemoPopup() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+
+    const forgotLink = document.querySelector('.login-links a[href="#clinify-forgot"]');
+    const forgotPanel = document.getElementById("clinify-forgot-password");
+    const loginCard = document.querySelector(".clinify-login-card");
+    const forgotForm = document.getElementById("clinify-forgot-form");
+    const forgotEmail = document.getElementById("clinify-forgot-email");
+    const forgotStatus = document.getElementById("clinify-forgot-status");
+    const forgotSubmit = document.getElementById("clinify-forgot-submit");
+    const forgotBack = document.getElementById("clinify-forgot-back");
+
+    function showForgotPassword() {
+        if (loginCard) {
+            loginCard.style.display = "none";
+        }
+
+        if (forgotPanel) {
+            forgotPanel.style.display = "block";
+        }
+
+        if (forgotStatus) {
+            forgotStatus.textContent = "";
+        }
+
+        if (forgotEmail) {
+            const loginEmail = document.querySelector(
+                '#clinify-login-form [name="usr"]'
+            );
+
+            if (loginEmail && loginEmail.value) {
+                forgotEmail.value = loginEmail.value.trim();
+            }
+
+            forgotEmail.focus();
+        }
+    }
+
+    function showLogin() {
+        if (forgotPanel) {
+            forgotPanel.style.display = "none";
+        }
+
+        if (loginCard) {
+            loginCard.style.display = "block";
+        }
+    }
+
+    if (forgotLink) {
+        forgotLink.addEventListener("click", function (e) {
+            e.preventDefault();
+            showForgotPassword();
+        });
+    }
+
+    if (forgotBack) {
+        forgotBack.addEventListener("click", function (e) {
+            e.preventDefault();
+            showLogin();
+        });
+    }
+
+    if (forgotForm) {
+        forgotForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const user = (forgotEmail.value || "").trim();
+
+            if (!user) {
+                forgotStatus.textContent =
+                    "Please enter your email address.";
+                forgotStatus.style.color = "red";
+                return;
+            }
+
+            forgotSubmit.disabled = true;
+            forgotSubmit.textContent = "Sending...";
+            forgotStatus.textContent = "";
+
+            try {
+                const response = await fetch(
+                    "/api/method/clinify.api.password_reset.request_password_reset",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded"
+                        },
+                        body: "email=" + encodeURIComponent(user)
+                    }
+                );
+
+                const contentType =
+                    response.headers.get("Content-Type") || "";
+
+                if (!contentType.includes("application/json")) {
+                    throw new Error(
+                        "Password reset returned an unexpected response"
+                    );
+                }
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.exception || "Password reset request failed"
+                    );
+                }
+
+                const result = data.message || {};
+
+                if (result.status === "not_registered") {
+                    forgotStatus.textContent =
+                        "This email is not registered with us.";
+                    forgotStatus.style.color = "red";
+                } else if (result.status === "sent") {
+                    forgotStatus.textContent = "Instructions Emailed";
+                    forgotStatus.style.color = "green";
+                    forgotForm.reset();
+                } else {
+                    throw new Error("Unexpected password reset response");
+                }
+
+            } catch (err) {
+                console.error(err);
+                forgotStatus.textContent =
+                    "Something went wrong. Please try again later.";
+                forgotStatus.style.color = "red";
+
+            } finally {
+                forgotSubmit.disabled = false;
+                forgotSubmit.textContent = "Reset Password";
+            }
+        });
+    }
 
     const form = document.getElementById("clinify-login-form");
 
