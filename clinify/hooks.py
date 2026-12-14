@@ -84,6 +84,7 @@ app_include_js = [
 jinja = {
     "methods": [
         "clinify.clinic.get_print_branding",
+        "clinify.clinic.get_dental_service_names",
     ],
 }
 

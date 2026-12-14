@@ -37,6 +37,7 @@ def _apply_tenant_branding(html):
     {% set clinic_logo = print_branding.logo_url %}
     {% set clinic_brand_color = print_branding.brand_primary_color %}
     {% set platform_footer = print_branding.platform_footer.prescription %}
+    {% set dental_service_names = get_dental_service_names(doc.get("custom_dental_services")) %}
 ''' + TENANT_BRANDING_STYLE
 	if clinic_assignment not in html:
 		frappe.throw("Unable to locate the Clinify Prescription clinic header.")
@@ -72,10 +73,24 @@ def _apply_tenant_branding(html):
                 {{ frappe.utils.escape_html(clinic.clinic_name or "Clovel") }}
             </div>
 
-	            <div class="clinify-tagline">Healthcare, Simplified</div>'''
+            <div class="clinify-tagline">Healthcare, Simplified</div>'''
 	if old_name not in html:
 		frappe.throw("Unable to locate the Clinify Prescription clinic name.")
 	html = html.replace(old_name, new_name, 1)
+
+	old_service_lookup = '''                {{
+                    frappe.db.get_value(
+                        "Dental Service",
+                        row.dental_service,
+                        "service_name"
+                    )
+                    or row.dental_service
+                    or ""
+                }}'''
+	new_service_lookup = '''                {{ dental_service_names.get(row.dental_service) or row.dental_service or "" }}'''
+	if old_service_lookup not in html:
+		frappe.throw("Unable to locate the Clinify Prescription dental-service lookup.")
+	html = html.replace(old_service_lookup, new_service_lookup, 1)
 
 	detail_start = html.find('            <div class="clinic-detail">')
 	if detail_start < 0:
@@ -121,7 +136,7 @@ def _apply_tenant_branding(html):
 
 PRINT_HTML = _apply_tenant_branding(PRINT_HTML)
 
-EXPECTED_SHA256 = "1a7f56862903acf9366d1eef6d8e247927bc1075c350e069c2d3d2b1cd49fda1"
+EXPECTED_SHA256 = "cddf4a0be7190fe78660968a4f9449f4651622465e6d6e889ca79c618f48d368"
 
 
 def execute():

@@ -4,6 +4,8 @@ import frappe
 
 
 DEFAULT_CLINIC_BRAND_COLOR = "#173B82"
+LEGACY_PLATFORM_CLINIC_NAME = "Clinify Production"
+_PRINT_BRANDING_CACHE_KEY = "_clinify_print_branding"
 
 
 def get_current_clinic():
@@ -86,7 +88,13 @@ def get_print_branding():
     """Return validated, current-site branding values for print formats."""
     import json
 
-    clinic = get_current_clinic()
+    cached = getattr(frappe.local, _PRINT_BRANDING_CACHE_KEY, None)
+    if cached is not None:
+        return cached
+
+    clinic_document = get_current_clinic()
+    clinic = frappe._dict(clinic_document.as_dict())
+    clinic.clinic_name = _clinic_name_for_print(clinic.get("clinic_name"))
 
     color = (clinic.get("brand_primary_color") or "").strip()
     if not re.fullmatch(r"#[0-9A-Fa-f]{6}", color):
@@ -119,12 +127,40 @@ def get_print_branding():
 
     platform_footer = normalize_print_footer_config(footer_config)
 
-    return {
+    branding = {
         "clinic": clinic,
         "logo_url": logo_url,
         "brand_primary_color": color,
         "platform_footer": platform_footer,
     }
+    setattr(frappe.local, _PRINT_BRANDING_CACHE_KEY, branding)
+    return branding
+
+
+def _clinic_name_for_print(clinic_name):
+    if isinstance(clinic_name, str) and clinic_name.strip() == LEGACY_PLATFORM_CLINIC_NAME:
+        return "Clovel"
+    return clinic_name
+
+
+def get_dental_service_names(rows):
+    """Fetch dental service display names in one query for a prescription render."""
+    service_names = []
+    for row in rows or ():
+        service_name = row.get("dental_service")
+        if service_name and service_name not in service_names:
+            service_names.append(service_name)
+
+    if not service_names:
+        return {}
+
+    services = frappe.get_all(
+        "Dental Service",
+        filters={"name": ["in", service_names]},
+        fields=["name", "service_name"],
+        limit_page_length=len(service_names),
+    )
+    return {service.name: service.service_name for service in services}
 
 
 def get_legacy_platform_footer_settings():
