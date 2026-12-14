@@ -2,9 +2,6 @@ import frappe
 from frappe.utils import getdate, today
 
 
-CONSULTATION_ITEM = "CONSULTATION"
-
-
 def _get_clinic_configuration():
     """
     Return the clinic-wide consultation/follow-up policy.
@@ -37,7 +34,7 @@ def _get_practitioner_consultation(practitioner):
             "practitioner": None,
             "practitioner_name": None,
             "consultation_charge": 0.0,
-            "consultation_item": CONSULTATION_ITEM,
+            "consultation_item": None,
         }
 
     doctor = frappe.db.get_value(
@@ -57,9 +54,8 @@ def _get_practitioner_consultation(practitioner):
         )
 
     consultation_item = (
-        doctor.get("op_consulting_charge_item")
-        or CONSULTATION_ITEM
-    )
+        doctor.get("op_consulting_charge_item") or ""
+    ).strip() or None
 
     return {
         "practitioner": practitioner,
@@ -74,6 +70,7 @@ def _get_practitioner_consultation(practitioner):
 def _is_free_followup(
     patient,
     practitioner,
+    consultation_item,
     consultation_date=None,
 ):
     """
@@ -93,7 +90,7 @@ def _is_free_followup(
     7. A later paid consultation starts a new follow-up window.
     """
 
-    if not patient or not practitioner:
+    if not patient or not practitioner or not consultation_item:
         return False
 
     policy = _get_clinic_configuration()
@@ -136,7 +133,7 @@ def _is_free_followup(
         (
             patient,
             practitioner,
-            CONSULTATION_ITEM,
+            consultation_item,
             consultation_date,
         ),
         as_dict=True,
@@ -185,7 +182,7 @@ def _is_free_followup(
         (
             patient,
             practitioner,
-            CONSULTATION_ITEM,
+            consultation_item,
             latest_paid_date,
             consultation_date,
         ),
@@ -215,6 +212,14 @@ def _append_consultation_item(
     # line at zero rather than preventing invoice creation.
     item_code = doctor["consultation_item"]
 
+    if not item_code:
+        return {
+            "added": False,
+            "free": False,
+            "rate": 0.0,
+            "doctor": doctor["practitioner_name"],
+        }
+
     if not frappe.db.exists("Item", item_code):
         frappe.throw(
             f"Consultation Item '{item_code}' configured for "
@@ -224,6 +229,7 @@ def _append_consultation_item(
     free_followup = _is_free_followup(
         patient=patient,
         practitioner=practitioner,
+        consultation_item=item_code,
         consultation_date=consultation_date,
     )
 

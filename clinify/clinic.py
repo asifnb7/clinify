@@ -101,7 +101,9 @@ def get_print_branding():
         color = DEFAULT_CLINIC_BRAND_COLOR
 
     logo_url = (clinic.get("clinic_logo") or "").strip()
-    if not logo_url.startswith(("/files/", "/private/files/")):
+    if not logo_url:
+        logo_url = "/assets/clinify/images/clinify-logo.png"
+    elif not logo_url.startswith(("/files/", "/private/files/")):
         logo_url = None
     elif not frappe.db.exists(
         "File",
