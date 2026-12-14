@@ -134,9 +134,28 @@ def _apply_tenant_branding(html):
 	return html
 
 
-PRINT_HTML = _apply_tenant_branding(PRINT_HTML)
+PRESCRIPTION_AGE_OLD_MARKER = '{{ doc.patient_age or "-" }}'
+PRESCRIPTION_AGE_NEW_MARKER = (
+	'{% set patient_age_parts = (doc.patient_age or "").split() %}'
+	'{{ patient_age_parts[0] ~ " Years" if patient_age_parts else "-" }}'
+)
 
-EXPECTED_SHA256 = "cddf4a0be7190fe78660968a4f9449f4651622465e6d6e889ca79c618f48d368"
+
+def _apply_prescription_age_display(html):
+	if PRESCRIPTION_AGE_OLD_MARKER not in html:
+		frappe.throw("Unable to locate the Clinify Prescription patient age.")
+	return html.replace(
+		PRESCRIPTION_AGE_OLD_MARKER,
+		PRESCRIPTION_AGE_NEW_MARKER,
+		1,
+	)
+
+
+PRINT_HTML = _apply_prescription_age_display(
+	_apply_tenant_branding(PRINT_HTML)
+)
+
+EXPECTED_SHA256 = "e519442ecc99546aa06a57fcd145cb46be5db817b90f9fad729d33f0abe5432d"
 
 
 def execute():

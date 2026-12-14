@@ -14,6 +14,15 @@ import frappe
 
 
 PRINT_FORMAT_NAME = "Clinify Invoice"
+INVOICE_LOGO_OLD_MARKER = (
+    '{% set clinic = print_branding.clinic %}\n'
+    '    {% set clinic_brand_color = print_branding.brand_primary_color %}'
+)
+INVOICE_LOGO_NEW_MARKER = (
+    '{% set clinic = print_branding.clinic %}\n'
+    '    {% set clinic_logo = print_branding.logo_url %}\n'
+    '    {% set clinic_brand_color = print_branding.brand_primary_color %}'
+)
 
 
 def _get_prescription_html():
@@ -96,6 +105,7 @@ def _build_invoice_html():
 
     {% set print_branding = get_print_branding() %}
     {% set clinic = print_branding.clinic %}
+    {% set clinic_logo = print_branding.logo_url %}
     {% set clinic_brand_color = print_branding.brand_primary_color %}
     {% set platform_footer = print_branding.platform_footer.invoice %}
     {% set patient = frappe.get_doc("Patient", doc.customer)

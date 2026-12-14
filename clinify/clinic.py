@@ -100,20 +100,21 @@ def get_print_branding():
     if not re.fullmatch(r"#[0-9A-Fa-f]{6}", color):
         color = DEFAULT_CLINIC_BRAND_COLOR
 
-    logo_url = (clinic.get("clinic_logo") or "").strip()
-    if not logo_url:
-        logo_url = "/assets/clinify/images/clinify-logo.png"
-    elif not logo_url.startswith(("/files/", "/private/files/")):
-        logo_url = None
-    elif not frappe.db.exists(
-        "File",
-        {
-            "file_url": logo_url,
-            "attached_to_doctype": "Clinic Configuration",
-            "attached_to_name": "Clinic Configuration",
-        },
+    configured_logo_url = (clinic.get("clinic_logo") or "").strip()
+    if (
+        configured_logo_url.startswith(("/files/", "/private/files/"))
+        and frappe.db.exists(
+            "File",
+            {
+                "file_url": configured_logo_url,
+                "attached_to_doctype": "Clinic Configuration",
+                "attached_to_name": "Clinic Configuration",
+            },
+        )
     ):
-        logo_url = None
+        logo_url = configured_logo_url
+    else:
+        logo_url = "/assets/clinify/images/clinify-logo.png"
 
     from clinify.saas.print_footer_config import (
         PRINT_FOOTER_SITE_CONFIG_KEY,

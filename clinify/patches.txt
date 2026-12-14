@@ -14,3 +14,4 @@ clinify.patches.migrate_print_footer_ownership
 clinify.patches.split_print_footer_settings_v1
 clinify.patches.reconcile_clinify_prescription_print_branding_v1
 clinify.patches.install_clinify_invoice_print_format_v1
+clinify.patches.reconcile_clinify_print_formats_v1

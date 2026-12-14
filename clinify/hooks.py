@@ -87,6 +87,8 @@ jinja = {
     ],
 }
 
+get_website_user_home_page = "clinify.website.get_website_user_home_page"
+
 
 doctype_list_js = {
     "Clinify Subscription": "public/js/clinify_subscription_list.js",
