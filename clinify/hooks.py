@@ -78,7 +78,6 @@ app_include_js = [
     "/assets/clinify/js/tenant_security.js",
     "/assets/clinify/js/clinify_logout.js",
     "/assets/clinify/js/tenant_branding.js",
-    "/assets/clinify/js/account_navigation.js",
 ]
 
 jinja = {
