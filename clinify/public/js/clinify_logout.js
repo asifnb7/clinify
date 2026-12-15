@@ -1,35 +1,59 @@
 (function () {
     "use strict";
 
-    if (
-        !window.frappe ||
-        !frappe.Application ||
-        !frappe.boot ||
-        frappe.boot.clinify_is_control_site !== false
-    ) {
-        return;
+    function clovelLogout() {
+        var app = this;
+
+        if (app.logged_out) {
+            return;
+        }
+
+        frappe.confirm(
+            __("Are you sure you want to log out?"),
+            function () {
+                app.logged_out = true;
+
+                frappe.call({
+                    method: "clinify.saas.sso.logout_to_control",
+                    freeze: true,
+                    callback: function (response) {
+                        if (response && response.exc) {
+                            app.logged_out = false;
+                            frappe.msgprint(__("Could not end the session. Please try again."));
+                            return;
+                        }
+
+                        window.location.replace("/");
+                    },
+                    error: function () {
+                        app.logged_out = false;
+                        frappe.msgprint(__("Could not end the session. Please try again."));
+                    }
+                });
+            }
+        );
     }
 
-    frappe.Application.prototype.logout = function () {
-        const me = this;
-        me.logged_out = true;
+    function installClovelLogout() {
+        if (!window.frappe || !frappe.Application) {
+            return false;
+        }
 
-        frappe.confirm(__("Are you sure you want to log out?"), function () {
-            return frappe.call({
-                method: "clinify.saas.sso.logout_to_control",
-                callback: function (response) {
-                    if (response.exc) {
-                        return;
-                    }
+        frappe.Application.prototype.logout = clovelLogout;
+        if (frappe.app) {
+            frappe.app.logout = clovelLogout;
+        }
 
-                    if (typeof response.message !== "string" || !response.message) {
-                        frappe.msgprint(__("Could not determine the Clinify sign-out destination."));
-                        return;
-                    }
+        return true;
+    }
 
-                    window.location.assign(response.message);
-                },
-            });
-        });
-    };
+    function waitForFrappeApplication() {
+        if (installClovelLogout()) {
+            return;
+        }
+
+        window.setTimeout(waitForFrappeApplication, 100);
+    }
+
+    waitForFrappeApplication();
 })();

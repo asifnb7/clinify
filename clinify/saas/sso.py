@@ -320,10 +320,12 @@ def redeem_handoff(reference=None, site=None, domain=None):
 def logout_to_control():
     frappe.local.login_manager.logout()
     frappe.db.commit()
-    return (
-        _control_root_url()
-        + "api/method/clinify.saas.sso.logout_control_and_redirect"
-    )
+    # Logout the current session, then return to this site's public root.
+    host_url = (frappe.local.request.host_url or "").rstrip("/")
+    if not host_url:
+        host_url = _control_root_url().rstrip("/")
+
+    return host_url + "/"
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])

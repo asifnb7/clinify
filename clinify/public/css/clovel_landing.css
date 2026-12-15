@@ -1,0 +1,2626 @@
+:root {
+    --clovel-blue: #087bea;
+    --clovel-dark: #10284f;
+    --clovel-text: #17233d;
+    --clovel-muted: #63728d;
+    --clovel-border: #dce6f3;
+    --clovel-light: #f5f9ff;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    color: var(--clovel-text);
+    background: #fff;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.clovel-container {
+    width: min(1120px, calc(100% - 64px));
+    margin: 0 auto;
+}
+
+.clovel-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,.97);
+    border-bottom: 1px solid #edf1f7;
+}
+
+.clovel-nav-inner {
+    height: 112px;
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    overflow: visible;
+}
+
+.clovel-brand {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+.clovel-brand img {
+    width: 112px;
+    height: 96px;
+    max-width: none;
+    object-fit: contain;
+    display: block;
+}
+
+.clovel-nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-left: auto;
+}
+
+.clovel-nav a {
+    color: var(--clovel-dark);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.clovel-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.clovel-login {
+    padding: 12px 20px;
+    border: 1px solid #1684ee;
+    border-radius: 9px;
+}
+
+.clovel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 25px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+    border: 0;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.clovel-button-primary {
+    background: var(--clovel-blue);
+    color: #fff !important;
+    box-shadow: 0 8px 22px rgba(8,123,234,.18);
+}
+
+.clovel-button-light {
+    background: #fff;
+    color: #075dc9 !important;
+}
+
+.clovel-hero {
+    background: #f4f9ff;
+    overflow: hidden;
+}
+
+.clovel-hero-banner {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.clovel-section {
+    padding: 40px 0;
+}
+
+.clovel-section-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.clovel-section-heading span,
+.clovel-benefit-copy > span,
+.clovel-trial-box span {
+    color: var(--clovel-blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.clovel-section-heading h2 {
+    margin: 10px 0 8px;
+    color: var(--clovel-dark);
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -.035em;
+}
+
+.clovel-section-heading p {
+    margin: 0;
+    color: var(--clovel-muted);
+    font-size: 16px;
+}
+
+.clovel-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+}
+
+.clovel-feature-card {
+    min-height: 190px;
+    padding: 25px 20px;
+    border: 1px solid var(--clovel-border);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(17,51,92,.04);
+}
+
+.clovel-feature-icon {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 18px;
+    border-radius: 13px;
+    color: var(--clovel-blue);
+    background: #eef7ff;
+    font-weight: 800;
+    font-size: 24px;
+}
+
+.clovel-feature-card h3 {
+    margin: 0 0 10px;
+    color: var(--clovel-dark);
+    font-size: 18px;
+}
+
+.clovel-feature-card p {
+    margin: 0;
+    color: var(--clovel-muted);
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.clovel-workflow {
+    background: #f7fbff;
+}
+
+.clovel-workflow-row {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.clovel-workflow-step {
+    flex: 1;
+    min-width: 0;
+    padding: 20px 15px;
+    border: 1px solid #cfe4fb;
+    border-radius: 14px;
+    background: #fff;
+    text-align: center;
+}
+
+.clovel-workflow-step strong {
+    display: block;
+    color: var(--clovel-blue);
+    font-size: 10px;
+    margin-bottom: 10px;
+}
+
+.clovel-workflow-step b {
+    display: block;
+    color: var(--clovel-dark);
+    margin-bottom: 7px;
+}
+
+.clovel-workflow-step small {
+    display: block;
+    color: var(--clovel-muted);
+    line-height: 1.35;
+}
+
+.clovel-workflow-row > i {
+    align-self: center;
+    color: var(--clovel-blue);
+    font-size: 25px;
+    font-style: normal;
+}
+
+.clovel-benefits-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.clovel-screen {
+    display: grid;
+    grid-template-columns: 125px 1fr;
+    min-height: 330px;
+    overflow: hidden;
+    border: 1px solid #d8e4f3;
+    border-radius: 16px;
+    box-shadow: 0 22px 45px rgba(17,51,92,.12);
+}
+
+.clovel-screen-sidebar {
+    padding: 24px 15px;
+    color: #fff;
+    background: #073b76;
+    line-height: 2.1;
+    font-size: 12px;
+}
+
+.clovel-screen-main {
+    padding: 28px;
+    background: #fff;
+}
+
+.clovel-screen-main small { color: var(--clovel-muted); }
+.clovel-screen-main h3 { color: var(--clovel-dark); margin: 8px 0 20px; }
+.clovel-screen-line { height: 1px; background: #e4ebf4; }
+.clovel-screen-main p { color: var(--clovel-muted); margin-top: 28px; }
+.clovel-screen-field {
+    height: 48px;
+    margin-top: 12px;
+    border-radius: 7px;
+    background: #f1f6fc;
+}
+.clovel-screen-field.short { width: 72%; }
+
+.clovel-benefit-copy h2 {
+    margin: 10px 0;
+    color: var(--clovel-dark);
+    font-size: clamp(34px, 4vw, 48px);
+    letter-spacing: -.04em;
+}
+
+.clovel-benefit-copy > p {
+    color: var(--clovel-muted);
+    font-size: 18px;
+}
+
+.clovel-benefit-copy ul {
+    padding: 0;
+    list-style: none;
+}
+
+.clovel-benefit-copy li {
+    margin: 16px 0;
+    color: var(--clovel-dark);
+    font-weight: 600;
+}
+
+.clovel-benefit-copy li::before {
+    content: "✓";
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-right: 10px;
+    border-radius: 50%;
+    color: #fff;
+    background: #42ad68;
+    font-size: 12px;
+}
+
+.clovel-trial {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.clovel-trial-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 32px 44px;
+    border-radius: 20px;
+    background: linear-gradient(100deg, #0786ee, #0757d4);
+    color: #fff;
+}
+
+.clovel-trial-box span { color: #fff; }
+.clovel-trial-box h2 { margin: 7px 0; font-size: 31px; }
+.clovel-trial-box p { margin: 0; opacity: .9; }
+
+.clovel-trial-form-section {
+    background: #f7fbff;
+}
+
+.clovel-trial-form {
+    max-width: 850px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 35px;
+    background: #fff;
+    border: 1px solid var(--clovel-border);
+    border-radius: 18px;
+}
+
+.clovel-trial-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: var(--clovel-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.clovel-trial-form input:not([type="checkbox"]) {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #ccd9e8;
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+}
+
+.clovel-checkbox {
+    grid-column: 1 / -1;
+    flex-direction: row !important;
+    align-items: center;
+    font-weight: 500 !important;
+}
+
+.clovel-checkbox input { width: 18px; height: 18px; }
+
+.clovel-trial-form button {
+    width: fit-content;
+}
+
+.clovel-form-note,
+.clovel-trial-success {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--clovel-muted);
+}
+
+.clovel-trial-success { color: #21824a; font-weight: 700; }
+
+.clovel-support {
+    padding: 45px 0;
+    text-align: center;
+}
+
+.clovel-support h2 {
+    color: var(--clovel-dark);
+    font-size: 38px;
+}
+
+.clovel-footer {
+    padding: 28px 0;
+    background: #082d5b;
+    color: #fff;
+}
+
+.clovel-footer .clovel-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.clovel-footer img {
+    width: 105px;
+    filter: brightness(0) invert(1);
+}
+
+.clovel-footer small {
+    margin-left: auto;
+    opacity: .7;
+}
+
+@media (max-width: 1050px) {
+    .clovel-feature-grid { grid-template-columns: repeat(3, 1fr); }
+    .clovel-nav-links { gap: 18px; }
+    .clovel-workflow-row { flex-wrap: wrap; }
+    .clovel-workflow-row > i { display: none; }
+    .clovel-workflow-step { flex: 1 1 calc(33.333% - 10px); }
+}
+
+@media (max-width: 800px) {
+    .clovel-container { width: min(100% - 36px, 650px); }
+
+    .clovel-nav-inner {
+        min-height: 66px;
+        gap: 14px;
+    }
+
+    .clovel-nav-links { display: none; }
+    .clovel-nav-actions { margin-left: auto; }
+    .clovel-login { padding: 9px 12px; }
+    .clovel-button { padding: 0 17px; }
+
+    .clovel-hero-banner { width: 100%; }
+
+    .clovel-feature-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .clovel-benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .clovel-trial-box {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px;
+    }
+}
+
+@media (max-width: 560px) {
+    .clovel-container { width: calc(100% - 28px); }
+
+    .clovel-brand img { width: 112px; }
+
+    .clovel-nav-actions { gap: 7px; }
+    .clovel-nav-actions .clovel-button { padding: 0 11px; font-size: 12px; }
+    .clovel-login { padding: 8px 10px; font-size: 12px !important; }
+
+    .clovel-section { padding: 55px 0; }
+
+    .clovel-feature-grid,
+    .clovel-trial-form {
+        grid-template-columns: 1fr;
+    }
+
+    .clovel-feature-card { min-height: auto; }
+
+    .clovel-workflow-step { flex-basis: 100%; }
+
+    .clovel-trial-form { padding: 22px; }
+
+    .clovel-trial-form button {
+        width: 100%;
+    }
+
+    .clovel-footer .clovel-container {
+        flex-wrap: wrap;
+    }
+
+    .clovel-footer small {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+/* ============================================================
+   FINAL CLOVEL VISUAL POLISH
+   Approved design only — no structural redesign
+   ============================================================ */
+
+/* Clean, substantial header */
+.clovel-nav {
+    height: 88px;
+}
+
+@media (max-width: 1024px) {
+    .clovel-nav,
+    .clovel-nav-inner {
+        height: 78px;
+        min-height: 78px;
+    }
+
+    .clovel-brand {
+        height: 78px;
+    }
+
+    .clovel-brand img {
+        height: 64px;
+        max-width: 160px;
+    }
+
+    .clovel-section {
+        padding: 30px 0;
+    }
+
+    .clovel-section-heading {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 767px) {
+    .clovel-nav,
+    .clovel-nav-inner {
+        height: 68px;
+        min-height: 68px;
+    }
+
+    .clovel-brand {
+        height: 68px;
+    }
+
+    .clovel-brand img {
+        height: 56px;
+        max-width: 140px;
+    }
+
+    .clovel-section {
+        padding: 26px 0;
+    }
+
+    .clovel-section-heading {
+        margin-bottom: 18px;
+    }
+
+    .clovel-feature-card {
+        min-height: 0;
+        padding: 16px;
+    }
+
+    .clovel-workflow {
+        padding-top: 28px;
+        padding-bottom: 28px;
+    }
+
+    .clovel-trial {
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+
+    .clovel-trial-form-section {
+        padding-top: 28px;
+        padding-bottom: 28px;
+    }
+
+    .clovel-trial-form {
+        padding: 22px;
+        gap: 14px;
+    }
+}
+
+/* ============================================================
+   HASH / HARD-RELOAD BEHAVIOUR
+   Navigation links are converted to smooth scrolling without
+   leaving #features/#workflow/etc. in the URL.
+   ============================================================ */
+
+/* ============================================================
+   CLOVE FINAL LANDING STRUCTURE
+   Large overlapping logo + inline login
+   ============================================================ */
+
+.clovel-nav {
+    position: relative;
+    z-index: 100;
+}
+
+.clovel-nav-inner {
+    position: relative;
+    height: 96px !important;
+    min-height: 96px !important;
+    overflow: visible !important;
+}
+
+.clovel-brand {
+    position: relative;
+    z-index: 120;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.clovel-brand img {
+    width: 190px !important;
+    height: auto !important;
+    max-width: none !important;
+    display: block !important;
+    position: relative;
+    z-index: 125;
+    transform: translateY(34px);
+    object-fit: contain;
+}
+
+.clovel-nav-links,
+.clovel-nav-actions,
+.clovel-nav a {
+    position: relative;
+    z-index: 130;
+}
+
+.clovel-hero {
+    position: relative;
+    z-index: 1;
+}
+
+/* ------------------------------------------------------------
+   INLINE LOGIN
+   This is part of normal page flow, so opening it pushes the
+   hero downward.
+   ------------------------------------------------------------ */
+
+.clovel-login-panel {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    padding: 0 24px;
+    transform: translateY(-10px);
+    background: #ffffff;
+    border-bottom: 1px solid rgba(17, 42, 88, 0.10);
+    transition:
+        max-height 0.35s ease,
+        opacity 0.25s ease,
+        transform 0.35s ease,
+        padding 0.35s ease;
+    position: relative;
+    z-index: 90;
+}
+
+.clovel-login-panel.is-open {
+    max-height: 360px;
+    opacity: 1;
+    padding: 28px 24px 30px;
+    transform: translateY(0);
+}
+
+.clovel-login-inner {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(240px, 0.8fr) minmax(440px, 1.2fr);
+    gap: 42px;
+    align-items: center;
+}
+
+.clovel-login-copy h2 {
+    margin: 4px 0 8px;
+}
+
+.clovel-login-copy p {
+    margin: 0;
+}
+
+.clovel-login-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.clovel-inline-login-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.clovel-login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.clovel-login-field label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.clovel-login-field input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.clovel-login-field input:focus {
+    border-color: #1976e8;
+    box-shadow: 0 0 0 3px rgba(25, 118, 232, 0.10);
+}
+
+.clovel-login-submit {
+    min-height: 46px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 8px;
+    background: #0878e8;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.clovel-login-submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.clovel-login-message {
+    grid-column: 1 / -1;
+    min-height: 18px;
+    font-size: 13px;
+}
+
+.clovel-login-message.is-error {
+    color: #b42318;
+}
+
+.clovel-login-message.is-success {
+    color: #087443;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section[id] {
+    scroll-margin-top: 110px;
+}
+
+/* ------------------------------------------------------------
+   TABLET
+   ------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+
+    .clovel-nav-inner {
+        height: 86px !important;
+        min-height: 86px !important;
+    }
+
+    .clovel-brand img {
+        width: 155px !important;
+        transform: translateY(28px);
+    }
+
+    .clovel-login-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .clovel-inline-login-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .clovel-login-submit {
+        width: 100%;
+    }
+}
+
+/* ------------------------------------------------------------
+   MOBILE
+   ------------------------------------------------------------ */
+
+@media (max-width: 640px) {
+
+    .clovel-nav-inner {
+        height: 76px !important;
+        min-height: 76px !important;
+    }
+
+    .clovel-brand img {
+        width: 125px !important;
+        transform: translateY(22px);
+    }
+
+    .clovel-login-panel.is-open {
+        max-height: 650px;
+        padding: 24px 18px 28px;
+    }
+
+    .clovel-inline-login-form {
+        grid-template-columns: 1fr;
+    }
+
+    .clovel-login-message {
+        grid-column: auto;
+    }
+
+    section[id] {
+        scroll-margin-top: 84px;
+    }
+}
+
+
+/* ============================================================
+   CLOVE LOGO FINAL GEOMETRY FIX
+   Logo overlaps only the upper hero whitespace.
+   It must never cover the hero headline.
+   ============================================================ */
+
+.clovel-nav-inner {
+    height: 116px !important;
+    min-height: 116px !important;
+    position: relative !important;
+    overflow: visible !important;
+}
+
+.clovel-brand {
+    position: relative !important;
+    z-index: 200 !important;
+    width: 175px !important;
+    height: 116px !important;
+    flex: 0 0 175px !important;
+    overflow: visible !important;
+}
+
+.clovel-brand img {
+    position: absolute !important;
+    left: 0 !important;
+    top: 8px !important;
+    width: 170px !important;
+    height: auto !important;
+    max-width: none !important;
+    transform: none !important;
+    display: block !important;
+    z-index: 210 !important;
+}
+
+/* Keep navigation completely independent from the logo. */
+.clovel-nav-links,
+.clovel-nav-actions {
+    position: relative !important;
+    z-index: 220 !important;
+}
+
+/* The hero remains below the header, with only a small
+   intentional logo overlap into its upper whitespace. */
+.clovel-hero {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+
+    .clovel-nav-inner {
+        height: 94px !important;
+        min-height: 94px !important;
+    }
+
+    .clovel-brand {
+        width: 145px !important;
+        height: 94px !important;
+        flex-basis: 145px !important;
+    }
+
+    .clovel-brand img {
+        width: 140px !important;
+        top: 7px !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+
+    .clovel-nav-inner {
+        height: 78px !important;
+        min-height: 78px !important;
+    }
+
+    .clovel-brand {
+        width: 118px !important;
+        height: 78px !important;
+        flex-basis: 118px !important;
+    }
+
+    .clovel-brand img {
+        width: 112px !important;
+        top: 5px !important;
+    }
+}
+
+/* ============================================================
+   CLOVE FINAL BALANCED HEADER — LOGO 3
+   ============================================================ */
+
+.clovel-nav-inner {
+    height: 100px !important;
+    min-height: 100px !important;
+    gap: 22px !important;
+    overflow: visible !important;
+}
+
+.clovel-brand {
+    width: 150px !important;
+    flex: 0 0 150px !important;
+    height: 100px !important;
+    position: relative !important;
+    z-index: 200 !important;
+}
+
+.clovel-brand img {
+    width: 142px !important;
+    height: auto !important;
+    max-width: none !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 4px !important;
+    transform: none !important;
+    display: block !important;
+    z-index: 210 !important;
+}
+
+/* Cleaner, slightly smaller navigation typography. */
+.clovel-nav-links {
+    gap: 25px !important;
+}
+
+.clovel-nav-links a {
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+}
+
+.clovel-nav-actions {
+    gap: 12px !important;
+}
+
+.clovel-nav-actions a {
+    font-size: 15px !important;
+}
+
+/* Hero remains independent and unobstructed. */
+.clovel-hero {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .clovel-nav-inner {
+        height: 88px !important;
+        min-height: 88px !important;
+    }
+
+    .clovel-brand {
+        width: 128px !important;
+        flex-basis: 128px !important;
+        height: 88px !important;
+    }
+
+    .clovel-brand img {
+        width: 120px !important;
+        top: 3px !important;
+    }
+
+    .clovel-nav-links {
+        gap: 18px !important;
+    }
+
+    .clovel-nav-links a,
+    .clovel-nav-actions a {
+        font-size: 14px !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    .clovel-nav-inner {
+        height: 74px !important;
+        min-height: 74px !important;
+    }
+
+    .clovel-brand {
+        width: 105px !important;
+        flex-basis: 105px !important;
+        height: 74px !important;
+    }
+
+    .clovel-brand img {
+        width: 100px !important;
+        top: 2px !important;
+    }
+
+    .clovel-nav-links a,
+    .clovel-nav-actions a {
+        font-size: 13px !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .clovel-brand img {
+        left: 52px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .clovel-brand img {
+        left: 28px !important;
+    }
+}
+
+/* ============================================================
+   CLOVE HEADER — FINAL LAYOUT ALIGNMENT
+   Reserve real horizontal space for the overlapping logo.
+   ============================================================ */
+
+.clovel-nav-inner {
+    height: 100px !important;
+    min-height: 100px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0 !important;
+    overflow: visible !important;
+}
+
+/*
+ * Reserve the complete logo area in the flex layout.
+ * The logo itself remains at the current visual position.
+ */
+.clovel-brand {
+    width: 245px !important;
+    min-width: 245px !important;
+    flex: 0 0 245px !important;
+    height: 100px !important;
+    position: relative !important;
+    display: block !important;
+    z-index: 200 !important;
+}
+
+.clovel-brand img {
+    left: 0 !important;
+    top: 4px !important;
+    width: 142px !important;
+    height: auto !important;
+    max-width: none !important;
+    position: absolute !important;
+    display: block !important;
+    z-index: 210 !important;
+}
+
+/* Navigation starts AFTER the logo's reserved area. */
+.clovel-nav-links {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 28px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+.clovel-nav-links a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+}
+
+/* Right-side actions have a consistent centered layout. */
+.clovel-nav-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 14px !important;
+    flex: 0 0 auto !important;
+}
+
+.clovel-nav-actions a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+    font-weight: 600 !important;
+}
+
+/* Login button */
+.clovel-nav-actions a[href*="login"] {
+    width: 94px !important;
+    min-width: 94px !important;
+    height: 58px !important;
+    min-height: 58px !important;
+    padding: 0 12px !important;
+}
+
+/* Start Free Trial button */
+.clovel-nav-actions a[href*="trial"],
+.clovel-nav-actions a[href*="signup"] {
+    width: 118px !important;
+    min-width: 118px !important;
+    height: 58px !important;
+    min-height: 58px !important;
+    padding: 0 12px !important;
+}
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    .clovel-nav-inner {
+        height: 88px !important;
+        min-height: 88px !important;
+    }
+
+    .clovel-brand {
+        width: 190px !important;
+        min-width: 190px !important;
+        flex-basis: 190px !important;
+        height: 88px !important;
+    }
+
+    .clovel-brand img {
+        width: 120px !important;
+        top: 3px !important;
+    }
+
+    .clovel-nav-links {
+        gap: 18px !important;
+    }
+
+    .clovel-nav-links a {
+        font-size: 14px !important;
+    }
+
+    .clovel-nav-actions {
+        gap: 10px !important;
+    }
+
+    .clovel-nav-actions a[href*="login"] {
+        width: 82px !important;
+        min-width: 82px !important;
+    }
+
+    .clovel-nav-actions a[href*="trial"],
+    .clovel-nav-actions a[href*="signup"] {
+        width: 104px !important;
+        min-width: 104px !important;
+    }
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 640px) {
+
+    .clovel-nav-inner {
+        height: 74px !important;
+        min-height: 74px !important;
+    }
+
+    .clovel-brand {
+        width: 125px !important;
+        min-width: 125px !important;
+        flex-basis: 125px !important;
+        height: 74px !important;
+    }
+
+    .clovel-brand img {
+        width: 100px !important;
+        top: 2px !important;
+    }
+
+    .clovel-nav-links {
+        gap: 12px !important;
+    }
+
+    .clovel-nav-links a {
+        font-size: 13px !important;
+    }
+
+    .clovel-nav-actions {
+        gap: 8px !important;
+    }
+
+    .clovel-nav-actions a[href*="login"] {
+        width: 72px !important;
+        min-width: 72px !important;
+        height: 48px !important;
+        min-height: 48px !important;
+    }
+
+    .clovel-nav-actions a[href*="trial"],
+    .clovel-nav-actions a[href*="signup"] {
+        width: 92px !important;
+        min-width: 92px !important;
+        height: 48px !important;
+        min-height: 48px !important;
+    }
+}
+
+/* ============================================================
+   CLOVE FINAL POLISH
+   Small logo alignment + tighter vertical rhythm + hover states
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. Move logo slightly right
+   ------------------------------------------------------------ */
+
+/* ------------------------------------------------------------
+   2. Slightly reduce header height without changing its layout
+   ------------------------------------------------------------ */
+
+.clovel-nav-inner {
+    height: 94px !important;
+    min-height: 94px !important;
+}
+
+/* Keep logo vertically balanced after header reduction. */
+.clovel-brand {
+    height: 94px !important;
+}
+
+.clovel-brand img {
+    top: 2px !important;
+}
+
+/* ------------------------------------------------------------
+   3. Navigation hover
+   ------------------------------------------------------------ */
+
+.clovel-nav-links a {
+    transition:
+        color 180ms ease,
+        transform 180ms ease,
+        opacity 180ms ease !important;
+}
+
+.clovel-nav-links a:hover {
+    color: #0878e8 !important;
+    transform: translateY(-2px) !important;
+    opacity: 1 !important;
+}
+
+/* ------------------------------------------------------------
+   4. Login / Trial hover
+   ------------------------------------------------------------ */
+
+.clovel-nav-actions a {
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease !important;
+}
+
+.clovel-nav-actions a:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 16px rgba(0, 80, 160, 0.16) !important;
+}
+
+/* Login hover */
+.clovel-nav-actions a[href*="login"]:hover {
+    background-color: #f4f9ff !important;
+    border-color: #0878e8 !important;
+}
+
+/* Start Trial hover */
+.clovel-nav-actions a[href*="trial"]:hover,
+.clovel-nav-actions a[href*="signup"]:hover {
+    filter: brightness(1.04) !important;
+}
+
+/* ------------------------------------------------------------
+   5. Hero CTA hover
+   ------------------------------------------------------------ */
+
+.clovel-hero a {
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease !important;
+}
+
+.clovel-hero a:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 7px 18px rgba(0, 80, 160, 0.16) !important;
+}
+
+/* ------------------------------------------------------------
+   6. Reduce vertical gap after hero
+   ------------------------------------------------------------ */
+
+/*
+ * The hero artwork itself is unchanged.
+ * We only tighten the following content section.
+ */
+
+.clovel-hero + section {
+    padding-top: 54px !important;
+    padding-bottom: 54px !important;
+}
+
+/* If the section uses a wrapper/header, tighten that rhythm too. */
+.clovel-section {
+    padding-top: 54px !important;
+    padding-bottom: 54px !important;
+}
+
+/* ------------------------------------------------------------
+   Tablet
+   ------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+
+    .clovel-nav-inner {
+        height: 84px !important;
+        min-height: 84px !important;
+    }
+
+    .clovel-brand {
+        height: 84px !important;
+    }
+
+    .clovel-brand img {
+        left: 18px !important;
+        top: 2px !important;
+    }
+
+    .clovel-hero + section,
+    .clovel-section {
+        padding-top: 44px !important;
+        padding-bottom: 44px !important;
+    }
+}
+
+/* ------------------------------------------------------------
+   Mobile
+   ------------------------------------------------------------ */
+
+@media (max-width: 640px) {
+
+    .clovel-nav-inner {
+        height: 72px !important;
+        min-height: 72px !important;
+    }
+
+    .clovel-brand {
+        height: 72px !important;
+    }
+
+    .clovel-brand img {
+        left: 12px !important;
+        top: 2px !important;
+    }
+
+    .clovel-hero + section,
+    .clovel-section {
+        padding-top: 36px !important;
+        padding-bottom: 36px !important;
+    }
+}
+
+
+/* ============================================================
+   CLOVE INLINE LOGIN + FINAL SPACING
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Reduce vertical rhythm after the hero.
+   ------------------------------------------------------------ */
+
+.clovel-hero {
+    margin-bottom: 0 !important;
+}
+
+.clovel-hero + section {
+    padding-top: 38px !important;
+    padding-bottom: 44px !important;
+}
+
+/* ------------------------------------------------------------
+   Inline login panel
+   Hidden normally; opening it pushes the hero downward.
+   ------------------------------------------------------------ */
+
+.clovel-inline-login {
+    display: grid !important;
+    grid-template-rows: 0fr !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    background: #f5faff !important;
+    border-top: 1px solid rgba(8, 120, 232, 0.10) !important;
+    border-bottom: 1px solid rgba(8, 120, 232, 0.10) !important;
+    transition:
+        grid-template-rows 260ms ease,
+        opacity 180ms ease !important;
+}
+
+.clovel-inline-login.is-open {
+    grid-template-rows: 1fr !important;
+    opacity: 1 !important;
+}
+
+.clovel-inline-login-inner {
+    min-height: 0 !important;
+    overflow: hidden !important;
+    max-width: 1120px !important;
+    width: calc(100% - 48px) !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 32px !important;
+}
+
+.clovel-inline-login.is-open .clovel-inline-login-inner {
+    min-height: 150px !important;
+    padding: 22px 0 !important;
+}
+
+.clovel-inline-login-heading {
+    flex: 0 0 auto !important;
+}
+
+.clovel-inline-login-heading h2 {
+    margin: 0 0 5px !important;
+    font-size: 24px !important;
+    line-height: 1.15 !important;
+    color: #102f62 !important;
+}
+
+.clovel-inline-login-heading p {
+    margin: 0 !important;
+    color: #607797 !important;
+    font-size: 14px !important;
+}
+
+.clovel-inline-login-form {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+    margin: 0 !important;
+}
+
+.clovel-login-field {
+    width: 235px !important;
+}
+
+.clovel-login-field label {
+    display: block !important;
+    margin: 0 0 6px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #173763 !important;
+}
+
+.clovel-login-field input {
+    width: 100% !important;
+    height: 44px !important;
+    box-sizing: border-box !important;
+    padding: 0 13px !important;
+    border: 1px solid #c9d9ea !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    color: #173763 !important;
+    outline: none !important;
+}
+
+.clovel-login-field input:focus {
+    border-color: #0878e8 !important;
+    box-shadow: 0 0 0 3px rgba(8, 120, 232, 0.10) !important;
+}
+
+.clovel-inline-login-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+}
+
+.clovel-inline-login-submit,
+.clovel-inline-login-close {
+    height: 44px !important;
+    padding: 0 20px !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease !important;
+}
+
+.clovel-inline-login-submit {
+    border: 1px solid #0878e8 !important;
+    background: #0878e8 !important;
+    color: #ffffff !important;
+}
+
+.clovel-inline-login-close {
+    border: 1px solid #b9cee4 !important;
+    background: #ffffff !important;
+    color: #173763 !important;
+}
+
+.clovel-inline-login-submit:hover,
+.clovel-inline-login-close:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 5px 14px rgba(8, 88, 160, 0.14) !important;
+}
+
+.clovel-inline-login-submit:disabled {
+    opacity: 0.65 !important;
+    cursor: wait !important;
+}
+
+.clovel-inline-login-status {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+}
+
+.clovel-inline-login-status.is-working,
+.clovel-inline-login-status.is-success,
+.clovel-inline-login-status.is-error {
+    position: fixed !important;
+    width: auto !important;
+    height: auto !important;
+    clip: auto !important;
+    left: 50% !important;
+    bottom: 20px !important;
+    transform: translateX(-50%) !important;
+    z-index: 9999 !important;
+    padding: 9px 14px !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12) !important;
+}
+
+.clovel-inline-login-status.is-working {
+    background: #eef6ff !important;
+    color: #17558f !important;
+}
+
+.clovel-inline-login-status.is-success {
+    background: #eaf9f0 !important;
+    color: #176b3a !important;
+}
+
+.clovel-inline-login-status.is-error {
+    background: #fff0f0 !important;
+    color: #9d2525 !important;
+}
+
+/* ------------------------------------------------------------
+   Responsive inline login
+   ------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+
+    .clovel-brand img {
+        left: 28px !important;
+    }
+
+    .clovel-hero + section {
+        padding-top: 32px !important;
+        padding-bottom: 38px !important;
+    }
+
+    .clovel-inline-login.is-open .clovel-inline-login-inner {
+        min-height: 0 !important;
+        padding: 20px 0 !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .clovel-inline-login-form {
+        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
+    }
+
+    .clovel-login-field {
+        flex: 1 1 220px !important;
+        width: auto !important;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .clovel-brand img {
+        left: 18px !important;
+    }
+
+    .clovel-hero + section {
+        padding-top: 28px !important;
+        padding-bottom: 34px !important;
+    }
+
+    .clovel-inline-login-inner {
+        width: calc(100% - 28px) !important;
+    }
+
+    .clovel-inline-login.is-open .clovel-inline-login-inner {
+        padding: 18px 0 !important;
+    }
+
+    .clovel-inline-login-form {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .clovel-login-field {
+        width: 100% !important;
+    }
+
+    .clovel-inline-login-actions {
+        width: 100% !important;
+    }
+
+    .clovel-inline-login-submit,
+    .clovel-inline-login-close {
+        flex: 1 1 0 !important;
+    }
+}
+
+/* ============================================================
+   CLOVE​L FINAL UI ALIGNMENT
+   Locked visual design — final corrective overrides
+   ============================================================ */
+
+/* Header alignment */
+.clovel-nav {
+    position: relative;
+    z-index: 1000;
+}
+
+.clovel-nav-inner {
+    position: relative;
+    min-height: 112px;
+    height: 112px;
+    padding-left: 48px !important;
+    padding-right: 28px !important;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Logo:
+   Align its left edge with the main hero content rather than
+   the extreme left edge of the browser. */
+.clovel-brand {
+    z-index: 1100;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.clovel-brand img {
+    width: 192px !important;
+    height: 176px !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+/* Keep navigation clear of the enlarged logo */
+.clovel-nav-links {
+    margin-left: 250px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 36px !important;
+}
+
+.clovel-nav-links a,
+.clovel-nav-links button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition:
+        color .18s ease,
+        transform .18s ease,
+        background-color .18s ease,
+        box-shadow .18s ease !important;
+}
+
+.clovel-nav-links a:hover,
+.clovel-nav-links button:hover {
+    color: #0878e8 !important;
+    transform: translateY(-1px);
+}
+
+/* Header action buttons */
+.clovel-nav-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 16px !important;
+    margin-left: auto !important;
+}
+
+.clovel-nav-actions a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease,
+        background-color .18s ease !important;
+}
+
+.clovel-nav-actions a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(0, 91, 180, .16);
+}
+
+/* Inline login panel */
+.clovel-inline-login {
+    display: none;
+    position: relative;
+    z-index: 900;
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-top: 1px solid #e7edf5;
+    border-bottom: 1px solid #dce7f2;
+    box-shadow: 0 8px 20px rgba(20, 55, 95, .08);
+    padding: 22px 48px;
+}
+
+.clovel-inline-login.is-open {
+    display: block;
+}
+
+.clovel-inline-login-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.clovel-inline-login-title {
+    font-weight: 700;
+    color: #102e5b;
+    margin-right: 8px;
+    white-space: nowrap;
+}
+
+.clovel-inline-login input {
+    width: 220px;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #cbd8e8;
+    border-radius: 8px;
+    background: #fff;
+    color: #102e5b;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+    transition:
+        border-color .18s ease,
+        box-shadow .18s ease;
+}
+
+.clovel-inline-login input:focus {
+    border-color: #0878e8;
+    box-shadow: 0 0 0 3px rgba(8, 120, 232, .10);
+}
+
+.clovel-inline-login button {
+    height: 46px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 8px;
+    background: #0878e8;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease,
+        background-color .18s ease;
+}
+
+.clovel-inline-login button:hover {
+    background: #056dcc;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(8, 120, 232, .20);
+}
+
+.clovel-inline-login-close {
+    height: 46px;
+    padding: 0 15px !important;
+    background: transparent !important;
+    color: #18345f !important;
+    border: 1px solid #cbd8e8 !important;
+    box-shadow: none !important;
+}
+
+.clovel-inline-login-close:hover {
+    background: #f4f8fc !important;
+    color: #0878e8 !important;
+}
+
+.clovel-inline-login-message {
+    display: none;
+    margin-top: 8px;
+    text-align: center;
+    color: #c0392b;
+    font-size: 13px;
+}
+
+.clovel-inline-login-message.is-visible {
+    display: block;
+}
+
+/* Slightly reduce the gap after the hero */
+.clovel-hero {
+    margin-bottom: 0 !important;
+}
+
+.clovel-section {
+    padding-top: 48px !important;
+    padding-bottom: 56px !important;
+}
+
+/* If the features section uses its own spacing, reduce it too */
+#features {
+    padding-top: 48px !important;
+}
+
+/* Hero CTA hover */
+.clovel-hero a,
+.clovel-hero button {
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease,
+        background-color .18s ease,
+        border-color .18s ease !important;
+}
+
+.clovel-hero a:hover,
+.clovel-hero button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(8, 120, 232, .16);
+}
+
+/* Generic interactive hover treatment */
+.clovel-feature-card,
+.clovel-benefit-card,
+.clovel-workflow-step {
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease !important;
+}
+
+.clovel-feature-card:hover,
+.clovel-benefit-card:hover,
+.clovel-workflow-step:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(20, 55, 95, .08);
+}
+
+/* Mobile/tablet safety */
+@media (max-width: 900px) {
+    .clovel-nav-inner {
+        min-height: 88px;
+        height: auto;
+        padding: 12px 20px !important;
+    }
+
+    .clovel-brand {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        margin-right: 20px;
+    }
+
+    .clovel-brand img {
+        width: 112px !important;
+        height: 96px !important;
+    }
+
+    .clovel-nav-links {
+        margin-left: 0 !important;
+        gap: 18px !important;
+        flex-wrap: wrap;
+    }
+
+    .clovel-inline-login {
+        padding: 18px 20px;
+    }
+
+    .clovel-inline-login-inner {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 640px) {
+    .clovel-nav-inner {
+        padding: 10px 14px !important;
+    }
+
+    .clovel-nav-links {
+        display: none !important;
+    }
+
+    .clovel-nav-actions {
+        gap: 8px !important;
+    }
+
+    .clovel-inline-login-inner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .clovel-inline-login input,
+    .clovel-inline-login button {
+        width: 100%;
+    }
+
+    .clovel-inline-login-title {
+        text-align: center;
+        margin-right: 0;
+    }
+}
+
+
+/* ============================================================
+   FINAL FUNCTIONAL LANDING-PAGE REPAIR
+   ============================================================ */
+
+.clovel-brand img {
+    width: 192px !important;
+    height: 176px !important;
+    object-fit: contain !important;
+}
+
+/* Keep the navigation clear of the enlarged logo. */
+.clovel-nav-links {
+    margin-left: 250px !important;
+}
+
+/* ------------------------------------------------------------
+   Hero clickable areas
+   ------------------------------------------------------------ */
+
+.clovel-hero-click-container {
+    position: relative !important;
+}
+
+.clovel-hero-hotspot {
+    position: absolute !important;
+    z-index: 20 !important;
+    display: block !important;
+    cursor: pointer !important;
+    background: transparent !important;
+    border: 0 !important;
+    outline: none !important;
+    border-radius: 8px !important;
+}
+
+/*
+   These percentages correspond to the two CTA positions
+   inside the approved hero artwork.
+*/
+
+.clovel-hero-hotspot-trial {
+    left: 8.5% !important;
+    top: 66% !important;
+    width: 19% !important;
+    height: 15% !important;
+}
+
+.clovel-hero-hotspot-workflow {
+    left: 29% !important;
+    top: 66% !important;
+    width: 20% !important;
+    height: 15% !important;
+}
+
+.clovel-hero-hotspot:hover {
+    box-shadow:
+        0 0 0 2px rgba(255,255,255,.28),
+        0 7px 18px rgba(8,120,232,.12) !important;
+}
+
+/* ------------------------------------------------------------
+   Login panel
+   ------------------------------------------------------------ */
+
+.clovel-login-panel {
+    display: none !important;
+    position: relative !important;
+    z-index: 950 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.clovel-login-panel.is-open {
+    display: block !important;
+}
+
+.clovel-login-inner {
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+    padding: 22px 0 !important;
+}
+
+.clovel-login-submit {
+    cursor: pointer !important;
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease,
+        background-color .18s ease !important;
+}
+
+.clovel-login-submit:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 7px 18px rgba(8,120,232,.18) !important;
+}
+
+/* ------------------------------------------------------------
+   Navigation hover
+   ------------------------------------------------------------ */
+
+.clovel-nav-links a,
+.clovel-nav-actions a {
+    transition:
+        color .18s ease,
+        transform .18s ease,
+        background-color .18s ease,
+        box-shadow .18s ease !important;
+}
+
+.clovel-nav-links a:hover {
+    color: #0878e8 !important;
+    transform: translateY(-1px) !important;
+}
+
+.clovel-nav-actions a:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 7px 18px rgba(8,120,232,.14) !important;
+}
+
+/* ------------------------------------------------------------
+   Reduce vertical spacing
+   ------------------------------------------------------------ */
+
+.clovel-hero + .clovel-section {
+    padding-top: 40px !important;
+}
+
+.clovel-section {
+    padding-top: 44px !important;
+    padding-bottom: 48px !important;
+}
+
+/* ------------------------------------------------------------
+   Mobile
+   ------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+
+    .clovel-brand {
+        left: 30px !important;
+    }
+
+    .clovel-brand img {
+        width: 128px !important;
+        height: 112px !important;
+    }
+
+    .clovel-nav-links {
+        margin-left: 150px !important;
+    }
+
+    .clovel-hero-hotspot-trial {
+        left: 8% !important;
+        top: 65% !important;
+        width: 24% !important;
+        height: 17% !important;
+    }
+
+    .clovel-hero-hotspot-workflow {
+        left: 33% !important;
+        top: 65% !important;
+        width: 25% !important;
+        height: 17% !important;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .clovel-brand {
+        left: 18px !important;
+    }
+
+    .clovel-brand img {
+        width: 105px !important;
+        height: 90px !important;
+    }
+
+    .clovel-nav-links {
+        margin-left: 0 !important;
+    }
+
+    .clovel-hero-hotspot-trial {
+        left: 7% !important;
+        top: 63% !important;
+        width: 31% !important;
+        height: 20% !important;
+    }
+
+    .clovel-hero-hotspot-workflow {
+        left: 39% !important;
+        top: 63% !important;
+        width: 34% !important;
+        height: 20% !important;
+    }
+
+    .clovel-login-inner {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+    }
+}
+
+
+/* ============================================================
+   CLOVE L LANDING — FINAL HEADER ALIGNMENT
+   Keep the approved landing design.
+   Fix only header/logo positioning and spacing.
+   ============================================================ */
+
+.clovel-nav {
+    position: relative !important;
+    z-index: 100 !important;
+    background: #ffffff !important;
+}
+
+.clovel-nav-inner {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: minmax(150px, 1fr) auto minmax(150px, 1fr) !important;
+    align-items: center !important;
+    min-height: 86px !important;
+    height: 86px !important;
+    padding: 0 36px !important;
+    gap: 24px !important;
+}
+
+/* Logo belongs INSIDE the header — never over the hero. */
+.clovel-brand {
+    z-index: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: auto !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    grid-column: 1 !important;
+    justify-self: start !important;
+}
+
+.clovel-brand img {
+    width: 118px !important;
+    height: auto !important;
+    max-width: 118px !important;
+    max-height: 64px !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 !important;
+}
+
+/* Navigation stays genuinely centered in the header. */
+.clovel-nav-links {
+    grid-column: 2 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 38px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+}
+
+/* Right-side actions stay aligned to the right. */
+.clovel-nav-actions {
+    grid-column: 3 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 14px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Keep the buttons compact and professional. */
+.clovel-nav-actions a {
+    margin: 0 !important;
+}
+
+/* Hero must begin below the header, never behind the logo. */
+.clovel-hero {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 1100px) {
+
+    .clovel-nav-inner {
+        grid-template-columns: auto 1fr auto !important;
+        min-height: 82px !important;
+        height: 82px !important;
+        padding: 0 24px !important;
+        gap: 20px !important;
+    }
+
+    .clovel-brand img {
+        width: 108px !important;
+        max-width: 108px !important;
+        max-height: 58px !important;
+    }
+
+    .clovel-nav-links {
+        gap: 22px !important;
+    }
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+    .clovel-nav-inner {
+        display: flex !important;
+        min-height: 76px !important;
+        height: 76px !important;
+        padding: 0 20px !important;
+        gap: 16px !important;
+    }
+
+    .clovel-brand {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        margin: 0 !important;
+        flex: 0 0 auto !important;
+    }
+
+    .clovel-brand img {
+        width: 102px !important;
+        max-width: 102px !important;
+        max-height: 54px !important;
+    }
+
+    .clovel-nav-links {
+        display: none !important;
+    }
+
+    .clovel-nav-actions {
+        margin-left: auto !important;
+        gap: 10px !important;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .clovel-nav-inner {
+        min-height: 70px !important;
+        height: 70px !important;
+        padding: 0 14px !important;
+    }
+
+    .clovel-brand img {
+        width: 92px !important;
+        max-width: 92px !important;
+        max-height: 48px !important;
+    }
+
+    .clovel-nav-actions {
+        gap: 7px !important;
+    }
+}
+
+
+/* ============================================================
+   CLOVE L — FINAL LOGO + INLINE LOGIN FIX
+   ============================================================ */
+
+/* Larger readable logo, still contained inside the header. */
+.clovel-nav-inner {
+    min-height: 100px !important;
+    height: 100px !important;
+}
+
+.clovel-brand {
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.clovel-brand img {
+    width: 150px !important;
+    height: 100px !important;
+    max-width: 150px !important;
+    max-height: 100px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+    display: block !important;
+    margin: 0 !important;
+}
+
+/* The login panel now sits BETWEEN header and hero. */
+.clovel-login-panel {
+    position: relative !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    z-index: 80 !important;
+}
+
+/* Keep hero below the login panel when it opens. */
+.clovel-hero {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+@media (max-width: 1100px) {
+
+    .clovel-nav-inner {
+        min-height: 92px !important;
+        height: 92px !important;
+    }
+
+    .clovel-brand img {
+        width: 132px !important;
+        height: 92px !important;
+        max-width: 132px !important;
+        max-height: 92px !important;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .clovel-nav-inner {
+        min-height: 82px !important;
+        height: 82px !important;
+    }
+
+    .clovel-brand img {
+        width: 118px !important;
+        height: 82px !important;
+        max-width: 118px !important;
+        max-height: 82px !important;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .clovel-nav-inner {
+        min-height: 72px !important;
+        height: 72px !important;
+    }
+
+    .clovel-brand img {
+        width: 105px !important;
+        height: 72px !important;
+        max-width: 105px !important;
+        max-height: 72px !important;
+    }
+}
+
+
+/* ============================================================
+   CLOVE L — FINAL LOGO / LOGIN VISUAL CORRECTION
+   ============================================================ */
+
+/* Remove any visual line/decoration around the brand. */
+.clovel-brand,
+.clovel-brand:hover,
+.clovel-brand:focus,
+.clovel-brand:active {
+    text-decoration: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: transparent !important;
+}
+
+/* Larger, readable approved logo. */
+.clovel-brand img {
+    width: 178px !important;
+    height: 112px !important;
+    max-width: 178px !important;
+    max-height: 112px !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    display: block !important;
+    margin: 0 !important;
+    border: 0 !important;
+}
+
+/* Login is now a real button, but visually remains identical. */
+.clovel-login {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    font-family: inherit !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+}
+
+.clovel-login:hover {
+    text-decoration: none !important;
+}
+
+
+/* ============================================================
+   CLOVE L — REMOVE BRAND DECORATION ONLY
+   Keep current approved logo size.
+   ============================================================ */
+
+.clovel-brand::before,
+.clovel-brand::after,
+.clovel-brand img::before,
+.clovel-brand img::after {
+    display: none !important;
+    content: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.clovel-brand {
+    border: 0 !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+
+/* ============================================================
+   CLOVE L — FINAL LOGO POSITION / HEADER LINE FIX
+   Keep current approved logo size.
+   ============================================================ */
+
+/* Remove decorative header lines/pseudo-elements. */
+.clovel-nav::before,
+.clovel-nav::after,
+.clovel-nav-inner::before,
+.clovel-nav-inner::after,
+.clovel-brand::before,
+.clovel-brand::after {
+    display: none !important;
+    content: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ============================================================
+   CLOVE L — FINAL HEADER CLEANUP
+   Remove the stray blue/header decoration only.
+   Do not change approved logo dimensions.
+   ============================================================ */
+
+.clovel-nav {
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+}
+
+.clovel-nav-inner {
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+}
+
+.clovel-brand {
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Hide any decorative line attached to the header/container. */
+.clovel-nav::before,
+.clovel-nav::after,
+.clovel-nav-inner::before,
+.clovel-nav-inner::after {
+    display: none !important;
+    content: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ============================================================
+   CLOVE L — FINAL LOGO DECORATION REMOVAL
+   The approved logo size/position is unchanged.
+   Remove only the stray blue line/decorative styling.
+   ============================================================ */
+
+a.clovel-brand,
+a.clovel-brand:link,
+a.clovel-brand:visited,
+a.clovel-brand:hover,
+a.clovel-brand:focus,
+a.clovel-brand:active {
+    border: 0 !important;
+    border-bottom: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    text-decoration: none !important;
+}
+
+a.clovel-brand::before,
+a.clovel-brand::after,
+a.clovel-brand:hover::before,
+a.clovel-brand:hover::after,
+a.clovel-brand:focus::before,
+a.clovel-brand:focus::after,
+a.clovel-brand:active::before,
+a.clovel-brand:active::after {
+    display: none !important;
+    content: none !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+a.clovel-brand img {
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+
+/* ============================================================
+   FINAL CLOVE HEADER POSITION
+   Keep the approved logo dimensions and design.
+   Move the logo slightly left only.
+   Remove the separate decorative screen line.
+   ============================================================ */
+
+.clovel-brand {
+    position: relative !important;
+}
+
+@media (max-width: 900px) {
+    .clovel-brand {
+        left: 20px !important;
+        transform: none !important;
+    }
+}
+
+@media (min-width: 901px) {
+    .clovel-brand {
+        left: 0 !important;
+        top: auto !important;
+        transform: none !important;
+    }
+
+    .clovel-brand img {
+        left: -104px !important;
+    }
+}
+
+.clovel-screen-line {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+}

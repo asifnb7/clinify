@@ -1,0 +1,428 @@
+{% extends "templates/web.html" %}
+
+{% block title %}Clovel — Run your clinic. Simply.{% endblock %}
+
+{% block head_include %}
+<link rel="stylesheet" href="/assets/clinify/css/clovel_landing.css?v=4">
+{% endblock %}
+
+{% block page_content %}
+<main class="clovel-landing">
+
+    <header class="clovel-nav">
+        <div class="clovel-container clovel-nav-inner">
+            <a href="/" class="clovel-brand" aria-label="Clovel home">
+                <img src="/assets/clinify/images/clovel-header-logo.png?v=3" alt="Clovel">
+            </a>
+
+            <nav class="clovel-nav-links" aria-label="Main navigation">
+                <a href="#features" href="#features">Features</a>
+                <a href="#workflow" href="#workflow">Workflow</a>
+                <a href="#benefits" href="#benefits">Benefits</a>
+                <a href="#clinics" href="#for-clinics">For Clinics</a>
+                <a href="#support" href="#support">Support</a>
+            </nav>
+
+
+
+            <div class="clovel-nav-actions">
+                <button
+    id="clovel-login-toggle"
+    type="button"
+    class="clovel-login"
+    aria-controls="clovel-login-panel"
+    aria-expanded="false"
+    onclick="(function(){var p=document.getElementById('clovel-login-panel');var b=document.getElementById('clovel-login-toggle');if(!p)return;var o=!p.classList.contains('is-open');p.classList.toggle('is-open',o);p.setAttribute('aria-hidden',o?'false':'true');b.setAttribute('aria-expanded',o?'true':'false');if(o){setTimeout(function(){var u=document.getElementById('clovel-login-usr');if(u)u.focus();},150);}})();"
+>Log In</button>
+                <a href="#trial" class="clovel-button clovel-button-primary">Start Free Trial</a>
+            </div>
+        </div>
+    </header>
+
+<section id="clovel-login-panel" class="clovel-login-panel" aria-hidden="true">
+  <div class="clovel-login-inner">
+
+    <div class="clovel-login-copy">
+      <div class="clovel-login-eyebrow">WELCOME BACK</div>
+      <h2>Log in to Clovel</h2>
+      <p>Access your clinic and continue where you left off.</p>
+    </div>
+
+    <form id="clovel-inline-login-form" class="clovel-inline-login-form" onsubmit="return false;">
+
+      <div class="clovel-login-field">
+        <label for="clovel-login-usr">Username / Email</label>
+        <input
+          id="clovel-login-usr"
+          name="usr"
+          type="text"
+          autocomplete="username"
+          placeholder="Username or email"
+          required>
+      </div>
+
+      <div class="clovel-login-field">
+        <label for="clovel-login-pwd">Password</label>
+        <input
+          id="clovel-login-pwd"
+          name="pwd"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Password"
+          required>
+      </div>
+
+      <button
+        class="clovel-login-submit"
+        type="button"
+        onclick="(async function(event){event.preventDefault();event.stopPropagation();var u=document.getElementById('clovel-login-usr');var p=document.getElementById('clovel-login-pwd');var b=event.currentTarget;var m=document.getElementById('clovel-login-message');if(!u||!p||!u.value.trim()||!p.value){if(m){m.textContent='Please enter your username and password.';m.className='clovel-login-message is-error';}return false;}b.disabled=true;b.textContent='Logging in...';if(m){m.textContent='';m.className='clovel-login-message';}try{var r=await fetch('/api/method/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8','Accept':'application/json'},body:new URLSearchParams({usr:u.value.trim(),pwd:p.value})});var t=await r.text();var d;try{d=JSON.parse(t);}catch(e){throw new Error('Unable to process the login response.');}if(!r.ok||d.exc){throw new Error(d.message||'Invalid username or password.');}window.location.replace('/app/saas');}catch(e){if(m){m.textContent=e.message||'Unable to sign in.';m.className='clovel-login-message is-error';}b.disabled=false;b.textContent='Log In';}return false;})(event); return false;">
+        Log In
+      </button>
+
+      <div
+        id="clovel-login-message"
+        class="clovel-login-message"
+        role="alert">
+      </div>
+
+    </form>
+  </div>
+</section>
+
+    <section class="clovel-hero">
+        <div class="clovel-container clovel-hero-click-container">
+
+            <img
+                src="/assets/clinify/images/clovel-approved-hero-banner.png"
+                alt="Clovel clinic management system with doctor and clinic dashboard"
+                class="clovel-hero-banner"
+            >
+
+            <!-- Transparent HTML hit areas over the buttons printed in the artwork. -->
+            <a
+                href="#trial"
+                class="clovel-hero-hotspot clovel-hero-hotspot-trial"
+                aria-label="Start Your Free Trial"></a>
+
+            <a
+                href="#workflow"
+                class="clovel-hero-hotspot clovel-hero-hotspot-workflow"
+                aria-label="See How Clovel Works"></a>
+
+        </div>
+    </section>
+
+    <section id="features" class="clovel-section clovel-features">
+        <div class="clovel-container">
+            <div class="clovel-section-heading">
+                <span>EVERYTHING YOUR CLINIC NEEDS</span>
+                <h2>Everything your clinic needs</h2>
+                <p>A complete, easy-to-use clinic management system for your daily practice.</p>
+            </div>
+
+            <div class="clovel-feature-grid">
+                <article class="clovel-feature-card">
+                    <div class="clovel-feature-icon">♙</div>
+                    <h3>Patients</h3>
+                    <p>Maintain complete patient records with ease.</p>
+                </article>
+
+                <article class="clovel-feature-card">
+                    <div class="clovel-feature-icon">□</div>
+                    <h3>Appointments</h3>
+                    <p>Schedule, manage and track appointments.</p>
+                </article>
+
+                <article class="clovel-feature-card">
+                    <div class="clovel-feature-icon">♧</div>
+                    <h3>Consultations</h3>
+                    <p>Record doctor notes and manage encounters quickly.</p>
+                </article>
+
+                <article class="clovel-feature-card">
+                    <div class="clovel-feature-icon">◈</div>
+                    <h3>Prescriptions</h3>
+                    <p>Create and print digital prescriptions in seconds.</p>
+                </article>
+
+                <article class="clovel-feature-card">
+                    <div class="clovel-feature-icon">₹</div>
+                    <h3>Billing</h3>
+                    <p>Generate invoices, collect payments and track dues.</p>
+                </article>
+
+                <article class="clovel-feature-card">
+                    <div class="clovel-feature-icon">▱</div>
+                    <h3>Departmental Workflows</h3>
+                    <p>Support your clinic's different services and care workflows.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="workflow" class="clovel-section clovel-workflow">
+        <div class="clovel-container">
+            <div class="clovel-section-heading">
+                <span>ONE CONNECTED WORKFLOW</span>
+                <h2>From reception to billing — a smooth clinic workflow</h2>
+                <p>A connected flow that keeps your clinic organized and your patients moving.</p>
+            </div>
+
+            <div class="clovel-workflow-row">
+                <div class="clovel-workflow-step"><strong>01</strong><b>Patient arrives</b><small>Find or register the patient quickly.</small></div>
+                <i>→</i>
+                <div class="clovel-workflow-step"><strong>02</strong><b>Reception</b><small>Manage appointments and the day's patient flow.</small></div>
+                <i>→</i>
+                <div class="clovel-workflow-step"><strong>03</strong><b>Doctor</b><small>Open the patient and start the consultation.</small></div>
+                <i>→</i>
+                <div class="clovel-workflow-step"><strong>04</strong><b>Consultation</b><small>Record notes and complete the encounter.</small></div>
+                <i>→</i>
+                <div class="clovel-workflow-step"><strong>05</strong><b>Prescription</b><small>Create the clinical prescription.</small></div>
+                <i>→</i>
+                <div class="clovel-workflow-step"><strong>06</strong><b>Billing</b><small>Generate the invoice and collect payment.</small></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="benefits" class="clovel-section clovel-benefits">
+        <div class="clovel-container clovel-benefits-grid">
+            <div class="clovel-benefit-visual">
+                <div class="clovel-screen">
+                    <div class="clovel-screen-sidebar">Clovel<br><br>Patients<br>Appointments<br><b>Consultations</b><br>Prescriptions<br>Billing</div>
+                    <div class="clovel-screen-main">
+                        <small>Consultation / Patient</small>
+                        <h3>Patient Overview</h3>
+                        <div class="clovel-screen-line"></div>
+                        <p>Clinical notes and consultation details</p>
+                        <div class="clovel-screen-field"></div>
+                        <div class="clovel-screen-field short"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clovel-benefit-copy">
+                <span>BUILT FOR BUSY DOCTORS</span>
+                <h2>Built for busy doctors</h2>
+                <p>Less clicking. Less thinking. More time with patients.</p>
+                <ul>
+                    <li>Simple and intuitive interface</li>
+                    <li>No complex setup or IT effort</li>
+                    <li>Designed for real clinic workflows</li>
+                    <li>Works across devices, anytime</li>
+                    <li>Reliable, secure and easy to maintain</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="clinics" class="clovel-section clovel-trial" >
+        <div class="clovel-container clovel-trial-box">
+            <div>
+                <span>START WITH CLOVE​L</span>
+                <h2>Try Clovel with a free two-week trial.</h2>
+                <p>Experience the complete clinic management workflow, risk-free.</p>
+            </div>
+            <a href="#clovel-trial-form" href="#trial" class="clovel-button clovel-button-light">Start Your Free Trial →</a>
+        </div>
+    </section>
+
+    <section id="trial" class="clovel-section clovel-trial-form-section">
+        <div class="clovel-container">
+            <div class="clovel-section-heading">
+                <span>FREE 14-DAY TRIAL</span>
+                <h2>Start your free trial</h2>
+                <p>Tell us a little about your clinic and our team will help you get started.</p>
+            </div>
+
+            <form class="clovel-trial-form" onsubmit="return clovelTrialSubmit(event)">
+                <label>Clinic / Practice Name<input required name="clinic_name" type="text"></label>
+                <label>Doctor / Owner Name<input required name="doctor_name" type="text"></label>
+                <label>Mobile<input required name="mobile" type="tel"></label>
+                <label>Email<input required name="email" type="email"></label>
+                <label>Specialty / Department<input required name="specialty" type="text"></label>
+                <label>Number of Doctors<input required name="doctors" type="number" min="1"></label>
+
+                <label class="clovel-checkbox">
+                    <input type="checkbox" name="setup_help">
+                    <span>I'd like Clovel to help set up my clinic.</span>
+                </label>
+
+                <button type="submit" class="clovel-button clovel-button-primary">Start My Free Trial</button>
+                <p class="clovel-form-note">Free for 14 days. No payment required.</p>
+                <p id="clovel-trial-success" class="clovel-trial-success" hidden>
+                    Thank you. Your trial request has been captured. Our team will contact you shortly.
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <section id="support" class="clovel-support">
+        <div class="clovel-container">
+            <h2>Ready to simplify your clinic?</h2>
+            <a href="#trial" class="clovel-button clovel-button-primary">Start Your Free Trial</a>
+        </div>
+    </section>
+
+    <footer class="clovel-footer">
+        <div class="clovel-container">
+            <img src="/assets/clinify/images/clovel-header-logo.png?v=3" alt="Clovel">
+            <span>Healthcare, Simplified.</span>
+            <small>© 2026 Clovel Health Technologies Pvt. Ltd.</small>
+        </div>
+    </footer>
+
+</main>
+
+<script>
+function clovelTrialSubmit(event) {
+    event.preventDefault();
+    const success = document.getElementById("clovel-trial-success");
+    success.hidden = false;
+    event.target.reset();
+    success.scrollIntoView({behavior: "smooth", block: "center"});
+    return false;
+}
+</script>
+{% endblock %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    /*
+     * Prevent the browser from restoring an old section anchor after
+     * Ctrl+Shift+R. The landing page should always reload from the top.
+     */
+    if (window.location.hash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+        window.scrollTo(0, 0);
+    }
+
+    /*
+     * Smooth-scroll landing-page navigation without putting the hash
+     * into the address bar.
+     */
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            const targetId = link.getAttribute("href");
+            const target = document.querySelector(targetId);
+
+            if (!target) return;
+
+            event.preventDefault();
+
+            const header = document.querySelector(".clovel-nav");
+            const offset = header ? header.offsetHeight + 8 : 96;
+            const top = target.getBoundingClientRect().top + window.scrollY - offset;
+
+            window.scrollTo({
+                top: Math.max(0, top),
+                behavior: "smooth"
+            });
+
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+        });
+    });
+});
+</script>
+
+<script>
+(function () {
+
+    window.clovelInlineLogin = async function (event) {
+
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        const form =
+            document.getElementById("clovel-inline-login-form");
+
+        const usr =
+            document.getElementById("clovel-login-usr");
+
+        const pwd =
+            document.getElementById("clovel-login-pwd");
+
+        const submit =
+            form ? form.querySelector(".clovel-login-submit") : null;
+
+        const message =
+            document.getElementById("clovel-login-message");
+
+        if (!form || !usr || !pwd || !submit) {
+            console.error("Clovel login form elements not found.");
+            return false;
+        }
+
+        if (!usr.value.trim() || !pwd.value) {
+
+            if (message) {
+                message.textContent =
+                    "Please enter your username and password.";
+                message.className =
+                    "clovel-login-message is-error";
+            }
+
+            return false;
+        }
+
+        submit.disabled = true;
+        submit.textContent = "Logging in...";
+
+        if (message) {
+            message.textContent = "";
+            message.className = "clovel-login-message";
+        }
+
+        try {
+
+            const response = await fetch(
+                "/api/method/login",
+                {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type":
+                            "application/x-www-form-urlencoded; charset=UTF-8",
+                        "Accept": "application/json"
+                    },
+                    body: new URLSearchParams({
+                        usr: usr.value.trim(),
+                        pwd: pwd.value
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || data.exc) {
+                throw new Error(
+                    data.message || "Invalid username or password."
+                );
+            }
+
+            window.location.replace("/app/saas");
+            return false;
+
+        } catch (error) {
+
+            console.error("Clovel login failed:", error);
+
+            if (message) {
+                message.textContent =
+                    error.message || "Unable to sign in.";
+                message.className =
+                    "clovel-login-message is-error";
+            }
+
+            submit.disabled = false;
+            submit.textContent = "Log In";
+
+            return false;
+        }
+    };
+
+    console.log("Clovel authentication initialized.");
+
+})();
+</script>
