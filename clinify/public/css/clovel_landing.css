@@ -2624,3 +2624,1812 @@ a.clovel-brand img {
     border: 0 !important;
     background: transparent !important;
 }
+
+
+/* ============================================================
+   CL0VEL_BATCH2_TRIAL_CSS_20261220
+   Same-page free-trial panel + responsive contact/footer.
+   No changes to Login/SSO styling.
+   ============================================================ */
+
+.clovel-phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    color: var(--clovel-dark);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.clovel-phone:hover {
+    text-decoration: underline;
+}
+
+.clovel-trial-panel[hidden] {
+    display: none !important;
+}
+
+.clovel-trial-panel.is-open {
+    display: block;
+}
+
+.clovel-trial-form {
+    box-sizing: border-box;
+}
+
+.clovel-trial-form label {
+    box-sizing: border-box;
+}
+
+.clovel-trial-form input:not([type="checkbox"]) {
+    box-sizing: border-box;
+}
+
+.clovel-trial-city {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 10px);
+}
+
+.clovel-trial-form > button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-width: 220px;
+}
+
+.clovel-trial-form .clovel-form-note {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.clovel-trial-success {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: #effaf3;
+    border: 1px solid #c9ead5;
+    color: #176b39;
+    font-weight: 500;
+}
+
+.clovel-trial-success strong {
+    font-size: 17px;
+}
+
+.clovel-trial-success a {
+    color: inherit;
+    font-weight: 800;
+}
+
+.clovel-trial-error {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 12px 15px;
+    border-radius: 8px;
+    background: #fff2f2;
+    border: 1px solid #efcaca;
+    color: #a32626;
+    font-weight: 600;
+}
+
+.clovel-trial-form button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.clovel-footer-brand,
+.clovel-footer-contact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.clovel-footer-contact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    margin-left: 28px;
+    font-size: 13px;
+}
+
+.clovel-footer-contact a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.clovel-footer-contact a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .clovel-phone {
+        display: none;
+    }
+
+    .clovel-trial-city {
+        max-width: none;
+    }
+
+    .clovel-footer .clovel-container {
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .clovel-footer-brand,
+    .clovel-footer-contact {
+        margin-left: 0;
+    }
+
+    .clovel-footer-contact {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .clovel-trial-form {
+        grid-template-columns: 1fr;
+        padding: 22px;
+    }
+
+    .clovel-trial-city {
+        grid-column: auto;
+    }
+
+    .clovel-trial-form > button {
+        grid-column: auto;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .clovel-trial-form .clovel-form-note,
+    .clovel-trial-success,
+    .clovel-trial-error {
+        grid-column: auto;
+    }
+
+    .clovel-footer .clovel-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .clovel-footer-brand {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .clovel-footer-contact {
+        margin-left: 0;
+    }
+}
+
+
+/* ============================================================
+   CL0VEL_APPROVED_VISUAL_BATCH3_20261220
+   Approved homepage visual reference.
+   Presentation only. Login/SSO untouched.
+   ============================================================ */
+
+:root {
+    --clovel-approved-blue: #0875e1;
+    --clovel-approved-blue-dark: #0754a5;
+    --clovel-approved-navy: #0b2148;
+    --clovel-approved-text: #10254d;
+    --clovel-approved-muted: #5f718a;
+    --clovel-approved-bg: #f4f9ff;
+    --clovel-approved-border: #d6e0ec;
+}
+
+/* ---------- GLOBAL ---------- */
+
+.clovel-landing {
+    width: 100%;
+    overflow-x: hidden;
+    background: #fff;
+    color: var(--clovel-approved-text);
+}
+
+.clovel-container {
+    width: min(100% - 72px, 1440px);
+    margin-inline: auto;
+}
+
+/* ---------- HEADER ---------- */
+
+.clovel-nav {
+    height: 88px !important;
+    min-height: 88px !important;
+    background: #fff !important;
+    border-bottom: 1px solid #e8eef5;
+    box-shadow: 0 2px 12px rgba(15, 47, 86, .05);
+    position: relative;
+    z-index: 100;
+}
+
+.clovel-nav-inner {
+    height: 88px !important;
+    min-height: 88px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 28px !important;
+}
+
+.clovel-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    text-decoration: none !important;
+    flex: 0 0 auto;
+    height: 88px !important;
+}
+
+.clovel-brand img {
+    width: 70px !important;
+    height: 70px !important;
+    max-width: 70px !important;
+    object-fit: contain !important;
+}
+
+.clovel-brand-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.clovel-brand-copy strong {
+    font-size: 29px !important;
+    line-height: 1 !important;
+    letter-spacing: -1px;
+    color: var(--clovel-approved-navy);
+    font-weight: 800;
+}
+
+.clovel-brand-copy small {
+    margin-top: 7px;
+    color: var(--clovel-approved-muted);
+    font-size: 11px !important;
+    font-weight: 600;
+    letter-spacing: .1px;
+}
+
+.clovel-nav-links {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center;
+    gap: 36px !important;
+    margin-left: auto;
+}
+
+.clovel-nav-links a {
+    color: var(--clovel-approved-navy) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+}
+
+.clovel-nav-links a:hover {
+    color: var(--clovel-approved-blue) !important;
+}
+
+.clovel-nav-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 18px !important;
+    margin-left: 18px !important;
+}
+
+.clovel-phone {
+    display: inline-flex !important;
+    align-items: center;
+    white-space: nowrap;
+    color: var(--clovel-approved-navy) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+}
+
+.clovel-login {
+    min-width: 94px !important;
+    height: 48px !important;
+    padding: 0 24px !important;
+    border: 1.5px solid var(--clovel-approved-blue) !important;
+    border-radius: 9px !important;
+    background: #fff !important;
+    color: var(--clovel-approved-navy) !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+.clovel-nav-actions .clovel-button {
+    min-width: 158px !important;
+    height: 48px !important;
+    border-radius: 9px !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+}
+
+/* ---------- HERO ---------- */
+
+.clovel-hero {
+    padding: 0 !important;
+    background: #eef7ff !important;
+}
+
+.clovel-hero-click-container {
+    width: 100% !important;
+    max-width: none !important;
+    position: relative;
+    line-height: 0;
+}
+
+.clovel-hero-banner {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+}
+
+.clovel-hero-hotspot {
+    z-index: 5;
+}
+
+/* ---------- SECTION HEADINGS ---------- */
+
+.clovel-section {
+    padding: 74px 0 !important;
+}
+
+.clovel-section-heading {
+    text-align: center;
+    margin: 0 auto 42px !important;
+    max-width: 900px;
+}
+
+.clovel-section-heading > span {
+    display: block;
+    color: var(--clovel-approved-blue) !important;
+    font-size: 12px !important;
+    line-height: 1.2;
+    font-weight: 800 !important;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px !important;
+}
+
+.clovel-section-heading h2 {
+    margin: 0 !important;
+    color: var(--clovel-approved-navy) !important;
+    font-size: clamp(34px, 3.2vw, 52px) !important;
+    line-height: 1.08 !important;
+    font-weight: 800 !important;
+    letter-spacing: -1.4px;
+}
+
+.clovel-section-heading p {
+    margin: 16px auto 0 !important;
+    max-width: 780px;
+    color: var(--clovel-approved-muted) !important;
+    font-size: 17px !important;
+    line-height: 1.55 !important;
+}
+
+/* ---------- FEATURES ---------- */
+
+.clovel-features {
+    background: #f2f8ff !important;
+}
+
+.clovel-feature-grid {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+}
+
+.clovel-feature-card {
+    min-height: 220px !important;
+    padding: 28px 24px !important;
+    background: #fff !important;
+    border: 1px solid var(--clovel-approved-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 14px rgba(22, 62, 108, .06) !important;
+}
+
+.clovel-feature-icon {
+    width: 46px !important;
+    height: 46px !important;
+    margin-bottom: 22px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--clovel-approved-blue) !important;
+    background: transparent !important;
+    font-size: 0 !important;
+}
+
+.clovel-feature-icon svg {
+    width: 34px !important;
+    height: 34px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+}
+
+.clovel-feature-card h3 {
+    margin: 0 0 11px !important;
+    color: var(--clovel-approved-navy) !important;
+    font-size: 18px !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+}
+
+.clovel-feature-card p {
+    margin: 0 !important;
+    color: #31445f !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+}
+
+/* ---------- WORKFLOW ---------- */
+
+.clovel-workflow {
+    background: #fff !important;
+}
+
+.clovel-workflow-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    flex-wrap: nowrap !important;
+}
+
+.clovel-workflow-step {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 136px !important;
+    padding: 22px 16px !important;
+    background: #fff !important;
+    border: 1px solid #cfdbe8 !important;
+    border-radius: 10px !important;
+    text-align: center !important;
+    box-shadow: 0 3px 10px rgba(25, 64, 106, .04) !important;
+}
+
+.clovel-workflow-step strong,
+.clovel-workflow-step h3 {
+    color: var(--clovel-approved-navy) !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+}
+
+.clovel-workflow-step p {
+    color: #40536d !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+}
+
+.clovel-workflow-row > i {
+    flex: 0 0 20px !important;
+    color: var(--clovel-approved-blue) !important;
+    font-size: 25px !important;
+    font-style: normal !important;
+}
+
+/* ---------- BENEFITS ---------- */
+
+.clovel-benefits {
+    background: #f1f8ff !important;
+}
+
+.clovel-benefits-grid {
+    display: grid !important;
+    grid-template-columns: 1.05fr .95fr !important;
+    align-items: center !important;
+    gap: 76px !important;
+}
+
+.clovel-screen {
+    min-height: 290px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 28px rgba(21, 66, 111, .10) !important;
+}
+
+.clovel-benefit-copy > span {
+    color: var(--clovel-approved-blue) !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.4px !important;
+}
+
+.clovel-benefit-copy h2 {
+    margin: 12px 0 16px !important;
+    color: var(--clovel-approved-navy) !important;
+    font-size: clamp(34px, 3vw, 48px) !important;
+    line-height: 1.08 !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+}
+
+.clovel-benefit-copy p {
+    font-size: 17px !important;
+    line-height: 1.5 !important;
+    color: #4e6179 !important;
+}
+
+.clovel-benefit-copy li {
+    margin: 13px 0 !important;
+    color: var(--clovel-approved-navy) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+/* ---------- TRIAL CTA ---------- */
+
+.clovel-trial {
+    padding: 54px 0 !important;
+    background: #fff !important;
+}
+
+.clovel-trial-box {
+    min-height: 142px !important;
+    padding: 34px 48px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(105deg, #0780e8, #0967d7) !important;
+    box-shadow: 0 8px 20px rgba(7, 102, 214, .16) !important;
+}
+
+.clovel-trial-box span {
+    font-size: 11px !important;
+    letter-spacing: 1.3px !important;
+    font-weight: 800 !important;
+}
+
+.clovel-trial-box h2 {
+    margin: 8px 0 7px !important;
+    font-size: 27px !important;
+    line-height: 1.15 !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+}
+
+.clovel-trial-box p {
+    font-size: 15px !important;
+}
+
+.clovel-trial-box .clovel-button-light {
+    min-width: 205px !important;
+    height: 52px !important;
+    border-radius: 9px !important;
+    background: #fff !important;
+    color: var(--clovel-approved-blue) !important;
+    font-weight: 800 !important;
+}
+
+/* ---------- TRIAL PANEL ---------- */
+
+.clovel-trial-panel[hidden] {
+    display: none !important;
+}
+
+.clovel-trial-panel.is-open {
+    display: block !important;
+}
+
+.clovel-trial-form-section {
+    background: #f4f9ff !important;
+}
+
+/* ---------- SUPPORT ---------- */
+
+.clovel-support {
+    display: none !important;
+}
+
+/* ---------- FOOTER ---------- */
+
+.clovel-footer {
+    background: #09254d !important;
+    color: #fff !important;
+    padding: 34px 0 !important;
+}
+
+.clovel-footer .clovel-container {
+    display: grid !important;
+    grid-template-columns: 1.2fr 1fr 1.4fr 1fr !important;
+    align-items: center !important;
+    gap: 28px !important;
+}
+
+.clovel-footer-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+}
+
+.clovel-footer-brand img {
+    width: 54px !important;
+    height: 54px !important;
+    object-fit: contain !important;
+}
+
+.clovel-footer-brand span {
+    color: #fff !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+}
+
+.clovel-footer-contact {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    border-left: 1px solid rgba(255,255,255,.28);
+    padding-left: 28px;
+}
+
+.clovel-footer-contact strong,
+.clovel-footer-contact span,
+.clovel-footer-contact a {
+    color: #fff !important;
+    font-size: 14px !important;
+}
+
+.clovel-footer-contact a {
+    text-decoration: none !important;
+    font-weight: 700 !important;
+}
+
+.clovel-footer small {
+    color: #fff !important;
+    opacity: .85 !important;
+    margin-left: 0 !important;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1180px) {
+    .clovel-feature-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    .clovel-nav-links {
+        gap: 22px !important;
+    }
+
+    .clovel-nav-actions {
+        gap: 10px !important;
+        margin-left: 8px !important;
+    }
+
+    .clovel-phone {
+        font-size: 12px !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .clovel-container {
+        width: min(100% - 40px, 760px);
+    }
+
+    .clovel-nav {
+        height: 76px !important;
+        min-height: 76px !important;
+    }
+
+    .clovel-nav-inner {
+        height: 76px !important;
+        min-height: 76px !important;
+        gap: 12px !important;
+    }
+
+    .clovel-brand {
+        height: 76px !important;
+    }
+
+    .clovel-brand img {
+        width: 58px !important;
+        height: 58px !important;
+    }
+
+    .clovel-brand-copy strong {
+        font-size: 23px !important;
+    }
+
+    .clovel-brand-copy small,
+    .clovel-phone {
+        display: none !important;
+    }
+
+    .clovel-nav-links {
+        display: none !important;
+    }
+
+    .clovel-nav-actions {
+        margin-left: auto !important;
+    }
+
+    .clovel-feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .clovel-benefits-grid {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+    }
+
+    .clovel-workflow-row {
+        flex-wrap: wrap !important;
+    }
+
+    .clovel-workflow-step {
+        flex: 1 1 calc(33.333% - 20px) !important;
+    }
+
+    .clovel-workflow-row > i {
+        display: none !important;
+    }
+
+    .clovel-footer .clovel-container {
+        grid-template-columns: 1fr 1fr !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .clovel-container {
+        width: calc(100% - 28px);
+    }
+
+    .clovel-nav {
+        height: 68px !important;
+        min-height: 68px !important;
+    }
+
+    .clovel-nav-inner {
+        height: 68px !important;
+        min-height: 68px !important;
+    }
+
+    .clovel-brand {
+        height: 68px !important;
+    }
+
+    .clovel-brand img {
+        width: 52px !important;
+        height: 52px !important;
+    }
+
+    .clovel-brand-copy strong {
+        font-size: 21px !important;
+    }
+
+    .clovel-login {
+        min-width: 72px !important;
+        height: 42px !important;
+        padding: 0 13px !important;
+        font-size: 13px !important;
+    }
+
+    .clovel-nav-actions .clovel-button {
+        min-width: 118px !important;
+        height: 42px !important;
+        padding: 0 12px !important;
+        font-size: 12px !important;
+    }
+
+    .clovel-section {
+        padding: 48px 0 !important;
+    }
+
+    .clovel-section-heading {
+        margin-bottom: 28px !important;
+    }
+
+    .clovel-section-heading h2 {
+        font-size: 32px !important;
+    }
+
+    .clovel-section-heading p {
+        font-size: 15px !important;
+    }
+
+    .clovel-feature-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .clovel-feature-card {
+        min-height: 0 !important;
+    }
+
+    .clovel-workflow-step {
+        flex: 1 1 100% !important;
+    }
+
+    .clovel-trial {
+        padding: 28px 0 !important;
+    }
+
+    .clovel-trial-box {
+        padding: 28px 24px !important;
+        gap: 22px !important;
+    }
+
+    .clovel-trial-box h2 {
+        font-size: 24px !important;
+    }
+
+    .clovel-trial-box .clovel-button-light {
+        width: 100% !important;
+    }
+
+    .clovel-footer .clovel-container {
+        grid-template-columns: 1fr !important;
+    }
+
+    .clovel-footer-contact {
+        border-left: 0 !important;
+        border-top: 1px solid rgba(255,255,255,.25);
+        padding: 18px 0 0 !important;
+    }
+}
+
+
+/* CL0VEL_BATCH3A_HERO_SCALE_20261220 */
+
+/*
+ * Keep the approved hero artwork visually controlled on large
+ * desktop screens while remaining fluid on tablet/mobile.
+ */
+.clovel-hero-click-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.clovel-hero-banner {
+    display: block;
+    width: 100%;
+    max-width: 1280px;
+    height: auto;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (max-width: 1280px) {
+    .clovel-hero-click-container,
+    .clovel-hero-banner {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .clovel-hero-click-container,
+    .clovel-hero-banner {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+
+/* CL0VEL_BATCH3B_HERO_SCALE_FIX_20261220 */
+
+/*
+ * Override the earlier !important full-width hero rules.
+ * The approved hero artwork must remain visually controlled
+ * on wide desktop screens.
+ */
+.clovel-hero-click-container {
+    width: 100% !important;
+    max-width: 1280px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.clovel-hero-banner {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1280px !important;
+    height: auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+@media (max-width: 1280px) {
+    .clovel-hero-click-container,
+    .clovel-hero-banner {
+        max-width: 100% !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .clovel-hero-click-container,
+    .clovel-hero-banner {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+
+/* ============================================================
+   CL0VEL_BATCH3C_VISUAL_CALIBRATION_20261220
+
+   Final visual calibration against approved Clovel reference.
+   No login/SSO behavior changed.
+   No trial functionality changed.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   GLOBAL DESKTOP FIT
+   ------------------------------------------------------------ */
+
+html,
+body {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+.clovel-landing {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+.clovel-container {
+    width: min(94%, 1440px) !important;
+    max-width: 1440px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+
+/* ------------------------------------------------------------
+   HEADER — larger and more readable at 100% zoom
+   ------------------------------------------------------------ */
+
+.clovel-nav-inner {
+    min-height: 82px !important;
+    height: 82px !important;
+    padding: 0 28px !important;
+}
+
+.clovel-brand img {
+    width: 145px !important;
+    height: auto !important;
+    max-width: 145px !important;
+}
+
+.clovel-nav-links {
+    gap: 34px !important;
+}
+
+.clovel-nav-links a {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+.clovel-nav-actions {
+    gap: 18px !important;
+}
+
+.clovel-phone {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+}
+
+.clovel-login {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    min-height: 48px !important;
+    padding: 0 24px !important;
+}
+
+.clovel-nav-actions .clovel-button {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    min-height: 48px !important;
+    padding: 0 25px !important;
+}
+
+
+/* ------------------------------------------------------------
+   HERO — controlled height / scale
+   ------------------------------------------------------------ */
+
+.clovel-hero {
+    width: 100% !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+.clovel-hero-click-container {
+    width: 100% !important;
+    max-width: 1440px !important;
+    margin: 0 auto !important;
+    overflow: hidden !important;
+}
+
+.clovel-hero-banner {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1440px !important;
+    height: auto !important;
+    margin: 0 auto !important;
+}
+
+
+/* ------------------------------------------------------------
+   SECTION HEADINGS — increase readability
+   ------------------------------------------------------------ */
+
+.clovel-section-heading {
+    margin-bottom: 38px !important;
+}
+
+.clovel-section-heading > span {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.1px !important;
+}
+
+.clovel-section-heading h2 {
+    font-size: clamp(30px, 2.8vw, 46px) !important;
+    line-height: 1.12 !important;
+    font-weight: 800 !important;
+}
+
+.clovel-section-heading p {
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+}
+
+
+/* ------------------------------------------------------------
+   FEATURE CARDS
+   ------------------------------------------------------------ */
+
+.clovel-feature-grid {
+    align-items: stretch !important;
+}
+
+.clovel-feature-card {
+    text-align: center !important;
+    padding: 30px 24px !important;
+}
+
+.clovel-feature-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 54px !important;
+    height: 54px !important;
+    margin: 0 auto 18px !important;
+}
+
+.clovel-feature-icon svg {
+    width: 30px !important;
+    height: 30px !important;
+}
+
+.clovel-feature-card h3 {
+    text-align: center !important;
+    font-size: 18px !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+}
+
+.clovel-feature-card p {
+    text-align: center !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+}
+
+
+/* ------------------------------------------------------------
+   WORKFLOW
+   ------------------------------------------------------------ */
+
+.clovel-workflow-card,
+.clovel-workflow-step {
+    font-size: 14px !important;
+}
+
+.clovel-workflow-card h3,
+.clovel-workflow-step h3 {
+    font-size: 17px !important;
+}
+
+
+/* ------------------------------------------------------------
+   BUILT FOR BUSY DOCTORS
+   ------------------------------------------------------------ */
+
+.clovel-benefit-content h2,
+.clovel-benefits h2 {
+    font-size: clamp(30px, 3vw, 44px) !important;
+    line-height: 1.12 !important;
+}
+
+.clovel-benefit-content p,
+.clovel-benefits p {
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+}
+
+
+/* ------------------------------------------------------------
+   TRIAL CTA
+   ------------------------------------------------------------ */
+
+.clovel-trial-box {
+    padding: 34px 46px !important;
+}
+
+.clovel-trial-box h2 {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+    font-weight: 800 !important;
+}
+
+.clovel-trial-box p {
+    font-size: 15px !important;
+}
+
+.clovel-trial-box .clovel-button {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    min-height: 48px !important;
+    padding: 0 26px !important;
+}
+
+
+/* ------------------------------------------------------------
+   TRIAL FORM
+   ------------------------------------------------------------ */
+
+.clovel-trial-form {
+    max-width: 960px !important;
+    padding: 42px !important;
+}
+
+.clovel-trial-form label {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+.clovel-trial-form input:not([type="checkbox"]) {
+    min-height: 50px !important;
+    font-size: 16px !important;
+}
+
+.clovel-trial-form button {
+    min-height: 50px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+.clovel-trial-success,
+.clovel-trial-error {
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+}
+
+
+/* ------------------------------------------------------------
+   FOOTER / ADDRESS
+   ------------------------------------------------------------ */
+
+.clovel-footer {
+    width: 100% !important;
+}
+
+.clovel-footer-contact {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+}
+
+.clovel-footer-contact strong,
+.clovel-footer-contact span {
+    font-size: 15px !important;
+}
+
+
+/* ------------------------------------------------------------
+   TABLET
+   ------------------------------------------------------------ */
+
+@media (max-width: 1100px) {
+
+    .clovel-container {
+        width: min(94%, 1100px) !important;
+    }
+
+    .clovel-nav-links {
+        gap: 20px !important;
+    }
+
+    .clovel-phone {
+        font-size: 14px !important;
+    }
+
+    .clovel-nav-actions {
+        gap: 10px !important;
+    }
+
+    .clovel-feature-card {
+        padding: 24px 18px !important;
+    }
+}
+
+
+/* ------------------------------------------------------------
+   MOBILE
+   ------------------------------------------------------------ */
+
+@media (max-width: 700px) {
+
+    .clovel-container {
+        width: calc(100% - 32px) !important;
+    }
+
+    .clovel-nav-inner {
+        height: auto !important;
+        min-height: 70px !important;
+        padding: 10px 16px !important;
+    }
+
+    .clovel-brand img {
+        width: 112px !important;
+        max-width: 112px !important;
+    }
+
+    .clovel-phone {
+        display: none !important;
+    }
+
+    .clovel-nav-actions {
+        gap: 8px !important;
+    }
+
+    .clovel-login,
+    .clovel-nav-actions .clovel-button {
+        min-height: 42px !important;
+        padding: 0 14px !important;
+        font-size: 13px !important;
+    }
+
+    .clovel-section-heading h2 {
+        font-size: 30px !important;
+    }
+
+    .clovel-section-heading p {
+        font-size: 15px !important;
+    }
+
+    .clovel-feature-card {
+        padding: 24px 20px !important;
+    }
+
+    .clovel-feature-icon {
+        width: 50px !important;
+        height: 50px !important;
+    }
+
+    .clovel-feature-icon svg {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    .clovel-trial-box {
+        padding: 28px 24px !important;
+    }
+
+    .clovel-trial-box h2 {
+        font-size: 24px !important;
+    }
+
+    .clovel-trial-form {
+        padding: 26px 20px !important;
+    }
+}
+
+/* ============================================================
+   CLOVE​L HERO + LOGO FINAL SIZE FIX
+   2026-12-20
+   Fixes selector-specificity conflict only.
+   No login/SSO or trial behavior changed.
+   ============================================================ */
+
+/* HEADER — keep the complete approved logo inside the header */
+.clovel-brand {
+    display: flex !important;
+    align-items: center !important;
+    height: 82px !important;
+    overflow: visible !important;
+}
+
+.clovel-brand img {
+    display: block !important;
+    width: auto !important;
+    height: 62px !important;
+    max-width: 145px !important;
+    max-height: 62px !important;
+    object-fit: contain !important;
+}
+
+/* HERO — same specificity as the original conflicting selector */
+.clovel-container.clovel-hero-click-container {
+    width: 100% !important;
+    max-width: 1440px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    overflow: hidden !important;
+}
+
+.clovel-container.clovel-hero-click-container .clovel-hero-banner {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1440px !important;
+    height: auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* TABLET */
+@media (max-width: 1100px) {
+    .clovel-brand {
+        height: 76px !important;
+    }
+
+    .clovel-brand img {
+        width: auto !important;
+        height: 58px !important;
+        max-width: 132px !important;
+        max-height: 58px !important;
+    }
+
+    .clovel-container.clovel-hero-click-container,
+    .clovel-container.clovel-hero-click-container .clovel-hero-banner {
+        max-width: 100% !important;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .clovel-brand {
+        height: 70px !important;
+    }
+
+    .clovel-brand img {
+        width: auto !important;
+        height: 50px !important;
+        max-width: 112px !important;
+        max-height: 50px !important;
+    }
+
+    .clovel-container.clovel-hero-click-container,
+    .clovel-container.clovel-hero-click-container .clovel-hero-banner {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .clovel-brand img {
+        height: 46px !important;
+        max-width: 100px !important;
+        max-height: 46px !important;
+    }
+}
+
+/* ============================================================
+   CLOVE​L HEADER BRAND CLEANUP — 2026-12-20
+   Header uses the approved Clovel logo only.
+   Login/SSO and trial behavior unchanged.
+   ============================================================ */
+
+.clovel-brand {
+    position: static !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: 82px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+}
+
+.clovel-brand img {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    height: 62px !important;
+    max-width: 145px !important;
+    max-height: 62px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    object-fit: contain !important;
+}
+
+/* The header now uses the logo itself; no duplicate text branding. */
+.clovel-brand-copy {
+    display: none !important;
+}
+
+@media (max-width: 1100px) {
+    .clovel-brand {
+        height: 76px !important;
+    }
+
+    .clovel-brand img {
+        height: 58px !important;
+        max-width: 132px !important;
+        max-height: 58px !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .clovel-brand {
+        height: 70px !important;
+    }
+
+    .clovel-brand img {
+        height: 50px !important;
+        max-width: 112px !important;
+        max-height: 50px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .clovel-brand img {
+        height: 46px !important;
+        max-width: 100px !important;
+        max-height: 46px !important;
+    }
+}
+
+/* ============================================================
+   CLOVE​L HEADER BRAND + TYPOGRAPHY CALIBRATION
+   2026-12-20
+   Hero remains unchanged.
+   Login/SSO and trial behavior unchanged.
+   ============================================================ */
+
+.clovel-brand {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: 82px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 12px !important;
+    position: static !important;
+    transform: none !important;
+}
+
+.clovel-brand img {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: 58px !important;
+    max-width: 94px !important;
+    max-height: 58px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    object-fit: contain !important;
+}
+
+.clovel-brand-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+}
+
+.clovel-brand-copy strong {
+    display: block !important;
+    margin: 0 0 5px !important;
+    padding: 0 !important;
+    color: #102a56 !important;
+    font-size: 30px !important;
+    line-height: 1 !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px !important;
+}
+
+.clovel-brand-copy small {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #68778c !important;
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+}
+
+/* Header navigation — slightly larger and stronger */
+.clovel-nav-links {
+    gap: 38px !important;
+}
+
+.clovel-nav-links a {
+    font-size: 17px !important;
+    line-height: 1.2 !important;
+    font-weight: 750 !important;
+}
+
+.clovel-phone {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+.clovel-login {
+    font-size: 16px !important;
+    font-weight: 750 !important;
+}
+
+.clovel-nav-actions .clovel-button {
+    font-size: 16px !important;
+    font-weight: 750 !important;
+}
+
+/* Keep the header balanced at narrower desktop widths */
+@media (max-width: 1100px) {
+    .clovel-brand {
+        gap: 10px !important;
+        height: 76px !important;
+    }
+
+    .clovel-brand img {
+        height: 52px !important;
+        max-width: 84px !important;
+        max-height: 52px !important;
+    }
+
+    .clovel-brand-copy strong {
+        font-size: 27px !important;
+    }
+
+    .clovel-brand-copy small {
+        font-size: 12px !important;
+    }
+
+    .clovel-nav-links {
+        gap: 24px !important;
+    }
+
+    .clovel-nav-links a {
+        font-size: 16px !important;
+    }
+}
+
+/* Mobile: preserve the logo while keeping the header compact */
+@media (max-width: 700px) {
+    .clovel-brand {
+        gap: 8px !important;
+        height: 70px !important;
+    }
+
+    .clovel-brand img {
+        height: 46px !important;
+        max-width: 74px !important;
+        max-height: 46px !important;
+    }
+
+    .clovel-brand-copy strong {
+        font-size: 22px !important;
+    }
+
+    .clovel-brand-copy small {
+        font-size: 10px !important;
+    }
+}
+
+/* ============================================================
+   CLOVE​L FINAL INTERACTION + VISUAL POLISH
+   2026-12-20
+   Hero artwork itself is unchanged.
+   Login/SSO behavior is unchanged.
+   ============================================================ */
+
+/* FEATURE ICONS */
+.clovel-feature-icon {
+    width: 52px !important;
+    height: 52px !important;
+    margin: 0 auto 18px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.clovel-feature-icon svg {
+    width: 38px !important;
+    height: 38px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+}
+
+/* Make the six feature cards visually balanced. */
+.clovel-feature-card {
+    text-align: center !important;
+}
+
+.clovel-feature-card h3,
+.clovel-feature-card p {
+    text-align: center !important;
+}
+
+/* REDUCE EXCESSIVE SECTION VERTICAL SPACE */
+.clovel-section {
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+}
+
+.clovel-section-heading {
+    margin-bottom: 32px !important;
+}
+
+/* Trial CTA is intentionally compact. */
+.clovel-trial {
+    padding-top: 18px !important;
+    padding-bottom: 18px !important;
+}
+
+.clovel-trial-form-section {
+    padding-top: 50px !important;
+    padding-bottom: 50px !important;
+}
+
+/* Ensure the same-page trial panel behaves cleanly when opened. */
+.clovel-trial-panel[hidden] {
+    display: none !important;
+}
+
+.clovel-trial-panel.is-open {
+    display: block !important;
+}
+
+/* FOOTER — make contact/address block explicitly visible. */
+.clovel-footer {
+    display: block !important;
+    width: 100% !important;
+    padding: 34px 0 !important;
+    background: #0d2850 !important;
+    color: #fff !important;
+}
+
+.clovel-footer .clovel-container {
+    display: grid !important;
+    grid-template-columns: 1.15fr 1fr auto !important;
+    align-items: center !important;
+    gap: 30px !important;
+}
+
+.clovel-footer-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+}
+
+.clovel-footer-brand img {
+    display: block !important;
+    width: 78px !important;
+    height: auto !important;
+    max-width: 78px !important;
+}
+
+.clovel-footer-brand span {
+    color: #fff !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+.clovel-footer-contact {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 5px !important;
+    border-left: 1px solid rgba(255,255,255,.28) !important;
+    padding-left: 28px !important;
+    margin: 0 !important;
+}
+
+.clovel-footer-contact strong,
+.clovel-footer-contact span,
+.clovel-footer-contact a {
+    display: block !important;
+    color: #fff !important;
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+}
+
+.clovel-footer-contact strong {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+}
+
+.clovel-footer small {
+    color: rgba(255,255,255,.82) !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .clovel-section {
+        padding-top: 48px !important;
+        padding-bottom: 48px !important;
+    }
+
+    .clovel-footer .clovel-container {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .clovel-footer small {
+        grid-column: 1 / -1 !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    .clovel-section {
+        padding-top: 38px !important;
+        padding-bottom: 38px !important;
+    }
+
+    .clovel-trial {
+        padding-top: 16px !important;
+        padding-bottom: 16px !important;
+    }
+
+    .clovel-trial-form-section {
+        padding-top: 36px !important;
+        padding-bottom: 36px !important;
+    }
+
+    .clovel-feature-icon {
+        width: 48px !important;
+        height: 48px !important;
+    }
+
+    .clovel-feature-icon svg {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .clovel-footer .clovel-container {
+        grid-template-columns: 1fr !important;
+    }
+
+    .clovel-footer-contact {
+        border-left: 0 !important;
+        border-top: 1px solid rgba(255,255,255,.28) !important;
+        padding: 18px 0 0 !important;
+    }
+
+    .clovel-footer small {
+        grid-column: auto !important;
+    }
+}

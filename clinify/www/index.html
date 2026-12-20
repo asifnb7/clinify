@@ -1,6 +1,9 @@
 {% extends "templates/web.html" %}
 
-{% block title %}Clovel — Run your clinic. Simply.{% endblock %}
+{% block title %}Clovel — Run your clinic. Simply.
+
+
+{% endblock %}
 
 {% block head_include %}
 <link rel="stylesheet" href="/assets/clinify/css/clovel_landing.css?v=4">
@@ -13,14 +16,16 @@
         <div class="clovel-container clovel-nav-inner">
             <a href="/" class="clovel-brand" aria-label="Clovel home">
                 <img src="/assets/clinify/images/clovel-header-logo.png?v=3" alt="Clovel">
+                <span class="clovel-brand-copy">
+                    <strong>Clovel</strong>
+                    <small>Clinic Management Simplified</small>
+                </span>
             </a>
 
             <nav class="clovel-nav-links" aria-label="Main navigation">
-                <a href="#features" href="#features">Features</a>
-                <a href="#workflow" href="#workflow">Workflow</a>
-                <a href="#benefits" href="#benefits">Benefits</a>
-                <a href="#clinics" href="#for-clinics">For Clinics</a>
-                <a href="#support" href="#support">Support</a>
+                <a href="#features">Features</a>
+                <a href="#clinics">For Clinics</a>
+                <a href="#support">Support</a>
             </nav>
 
 
@@ -34,7 +39,10 @@
     aria-expanded="false"
     onclick="(function(){var p=document.getElementById('clovel-login-panel');var b=document.getElementById('clovel-login-toggle');if(!p)return;var o=!p.classList.contains('is-open');p.classList.toggle('is-open',o);p.setAttribute('aria-hidden',o?'false':'true');b.setAttribute('aria-expanded',o?'true':'false');if(o){setTimeout(function(){var u=document.getElementById('clovel-login-usr');if(u)u.focus();},150);}})();"
 >Log In</button>
-                <a href="#trial" class="clovel-button clovel-button-primary">Start Free Trial</a>
+                <a href="tel:+917893335983" class="clovel-phone" aria-label="Call Clovel at +91 78933 35983">
+                    +91 78933 35983
+                </a>
+                <a href="#trial" class="clovel-button clovel-button-primary clovel-trial-trigger">Start Free Trial</a>
             </div>
         </div>
     </header>
@@ -101,7 +109,7 @@
             <!-- Transparent HTML hit areas over the buttons printed in the artwork. -->
             <a
                 href="#trial"
-                class="clovel-hero-hotspot clovel-hero-hotspot-trial"
+                class="clovel-hero-hotspot clovel-hero-hotspot-trial clovel-trial-trigger"
                 aria-label="Start Your Free Trial"></a>
 
             <a
@@ -122,38 +130,13 @@
 
             <div class="clovel-feature-grid">
                 <article class="clovel-feature-card">
-                    <div class="clovel-feature-icon">♙</div>
-                    <h3>Patients</h3>
-                    <p>Maintain complete patient records with ease.</p>
-                </article>
-
-                <article class="clovel-feature-card">
-                    <div class="clovel-feature-icon">□</div>
-                    <h3>Appointments</h3>
-                    <p>Schedule, manage and track appointments.</p>
-                </article>
-
-                <article class="clovel-feature-card">
-                    <div class="clovel-feature-icon">♧</div>
-                    <h3>Consultations</h3>
-                    <p>Record doctor notes and manage encounters quickly.</p>
-                </article>
-
-                <article class="clovel-feature-card">
-                    <div class="clovel-feature-icon">◈</div>
-                    <h3>Prescriptions</h3>
-                    <p>Create and print digital prescriptions in seconds.</p>
-                </article>
-
-                <article class="clovel-feature-card">
-                    <div class="clovel-feature-icon">₹</div>
-                    <h3>Billing</h3>
+                    <div class="clovel-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h2"/><path d="M13 14v4M11.5 15.2c0-.7.6-1.2 1.5-1.2s1.5.5 1.5 1.2-.6 1.2-1.5 1.2-1.5.5-1.5 1.2.6 1.2 1.5 1.2 1.5-.5 1.5-1.2"/></svg></div><h3>Billing</h3>
                     <p>Generate invoices, collect payments and track dues.</p>
                 </article>
 
                 <article class="clovel-feature-card">
-                    <div class="clovel-feature-icon">▱</div>
-                    <h3>Departmental Workflows</h3>
+                    <div class="clovel-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V6M16 20V12M22 20V3"/><path d="M2 20h21"/></svg></div>
+                    <h3>Reports &amp; Insights</h3>
                     <p>Support your clinic's different services and care workflows.</p>
                 </article>
             </div>
@@ -218,40 +201,90 @@
     <section id="clinics" class="clovel-section clovel-trial" >
         <div class="clovel-container clovel-trial-box">
             <div>
-                <span>START WITH CLOVE​L</span>
+                <span>START RISK-FREE</span>
                 <h2>Try Clovel with a free two-week trial.</h2>
-                <p>Experience the complete clinic management workflow, risk-free.</p>
+                <p>Experience a simpler, more efficient way to manage your clinic.</p>
             </div>
-            <a href="#clovel-trial-form" href="#trial" class="clovel-button clovel-button-light">Start Your Free Trial →</a>
+            <a href="#trial" class="clovel-button clovel-button-light clovel-trial-trigger">Start Your Free Trial →</a>
         </div>
     </section>
 
-    <section id="trial" class="clovel-section clovel-trial-form-section">
+    <section
+        id="trial"
+        class="clovel-section clovel-trial-form-section clovel-trial-panel"
+        aria-hidden="true"
+        hidden
+    >
         <div class="clovel-container">
             <div class="clovel-section-heading">
                 <span>FREE 14-DAY TRIAL</span>
                 <h2>Start your free trial</h2>
-                <p>Tell us a little about your clinic and our team will help you get started.</p>
+                <p>Tell us a little about your clinic and our team will get back to you shortly.</p>
             </div>
 
-            <form class="clovel-trial-form" onsubmit="return clovelTrialSubmit(event)">
-                <label>Clinic / Practice Name<input required name="clinic_name" type="text"></label>
-                <label>Doctor / Owner Name<input required name="doctor_name" type="text"></label>
-                <label>Mobile<input required name="mobile" type="tel"></label>
-                <label>Email<input required name="email" type="email"></label>
-                <label>Specialty / Department<input required name="specialty" type="text"></label>
-                <label>Number of Doctors<input required name="doctors" type="number" min="1"></label>
-
-                <label class="clovel-checkbox">
-                    <input type="checkbox" name="setup_help">
-                    <span>I'd like Clovel to help set up my clinic.</span>
+            <form
+                id="clovel-trial-form"
+                class="clovel-trial-form"
+                onsubmit="return clovelTrialSubmit(event)"
+                novalidate
+            >
+                <label>
+                    Clinic / Practice Name *
+                    <input required name="clinic_name" type="text" autocomplete="organization">
                 </label>
 
-                <button type="submit" class="clovel-button clovel-button-primary">Start My Free Trial</button>
-                <p class="clovel-form-note">Free for 14 days. No payment required.</p>
-                <p id="clovel-trial-success" class="clovel-trial-success" hidden>
-                    Thank you. Your trial request has been captured. Our team will contact you shortly.
+                <label>
+                    Doctor / Owner Name *
+                    <input required name="doctor_name" type="text" autocomplete="name">
+                </label>
+
+                <label>
+                    Mobile Number *
+                    <input required name="mobile" type="tel" inputmode="tel" autocomplete="tel">
+                </label>
+
+                <label>
+                    Email Address *
+                    <input required name="email" type="email" autocomplete="email">
+                </label>
+
+                <label class="clovel-trial-city">
+                    City *
+                    <input required name="city" type="text" autocomplete="address-level2">
+                </label>
+
+                <button
+                    id="clovel-trial-submit"
+                    type="submit"
+                    class="clovel-button clovel-button-primary"
+                >
+                    Start My Free Trial
+                </button>
+
+                <p class="clovel-form-note">
+                    Free for 14 days. No payment required.
                 </p>
+
+                <p
+                    id="clovel-trial-error"
+                    class="clovel-trial-error"
+                    role="alert"
+                    hidden
+                ></p>
+
+                <div
+                    id="clovel-trial-success"
+                    class="clovel-trial-success"
+                    role="status"
+                    hidden
+                >
+                    <strong>Thank you! We have received your details.</strong>
+                    <span>Our team will get back to you shortly.</span>
+                    <span>
+                        For a quicker response, you can reach us directly at
+                        <a href="tel:+917893335983">+91 78933 35983</a>.
+                    </span>
+                </div>
             </form>
         </div>
     </section>
@@ -259,27 +292,179 @@
     <section id="support" class="clovel-support">
         <div class="clovel-container">
             <h2>Ready to simplify your clinic?</h2>
-            <a href="#trial" class="clovel-button clovel-button-primary">Start Your Free Trial</a>
+            <a href="#trial" class="clovel-button clovel-button-primary clovel-trial-trigger">Start Your Free Trial</a>
         </div>
     </section>
 
     <footer class="clovel-footer">
         <div class="clovel-container">
-            <img src="/assets/clinify/images/clovel-header-logo.png?v=3" alt="Clovel">
-            <span>Healthcare, Simplified.</span>
+            <div class="clovel-footer-brand">
+                <img src="/assets/clinify/images/clovel-header-logo.png?v=3" alt="Clovel">
+                <span>Healthcare, Simplified.</span>
+            </div>
+
+            <div class="clovel-footer-contact">
+                <strong>Division Clovel</strong>
+                <span>Salniz Technologies</span>
+                <span>Hyderabad, Telangana - India</span>
+                <a href="tel:+917893335983">+91 78933 35983</a>
+            </div>
+
             <small>© 2026 Clovel Health Technologies Pvt. Ltd.</small>
         </div>
     </footer>
 
+
+
+<script>
+/* CL0VEL_BATCH2_TRIAL_20261220 */
+(function () {
+    "use strict";
+
+    function toggleTrialPanel() {
+        var panel = document.getElementById("trial");
+
+        if (!panel) {
+            return;
+        }
+
+        var isOpen = !panel.hidden;
+
+        if (isOpen) {
+            panel.hidden = true;
+            panel.setAttribute("aria-hidden", "true");
+            panel.classList.remove("is-open");
+            return;
+        }
+
+        panel.hidden = false;
+        panel.setAttribute("aria-hidden", "false");
+        panel.classList.add("is-open");
+
+        window.setTimeout(function () {
+            var firstField = panel.querySelector(
+                'input[name="clinic_name"]'
+            );
+
+            if (firstField) {
+                firstField.focus();
+            }
+
+            var header = document.querySelector(".clovel-nav");
+            var offset = header ? header.offsetHeight + 12 : 100;
+            var top =
+                panel.getBoundingClientRect().top +
+                window.scrollY -
+                offset;
+
+            window.scrollTo({
+                top: Math.max(0, top),
+                behavior: "smooth"
+            });
+        }, 30);
+    }
+
+    document.addEventListener("click", function (event) {
+        var link = event.target.closest(".clovel-trial-trigger");
+
+        if (!link) {
+            return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+
+        toggleTrialPanel();
+    }, true);
+})();
+</script>
+
 </main>
 
 <script>
-function clovelTrialSubmit(event) {
+/* CL0VEL_BATCH2_TRIAL_20261220 */
+async function clovelTrialSubmit(event) {
     event.preventDefault();
+
+    const form = event.target;
+    const submit = document.getElementById("clovel-trial-submit");
     const success = document.getElementById("clovel-trial-success");
-    success.hidden = false;
-    event.target.reset();
-    success.scrollIntoView({behavior: "smooth", block: "center"});
+    const error = document.getElementById("clovel-trial-error");
+
+    if (!form || !submit) {
+        return false;
+    }
+
+    if (success) {
+        success.hidden = true;
+    }
+
+    if (error) {
+        error.hidden = true;
+        error.textContent = "";
+    }
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return false;
+    }
+
+    submit.disabled = true;
+    submit.textContent = "Sending...";
+
+    try {
+        const response = await fetch(
+            "/api/method/clinify.api.trial_inquiry.submit_trial",
+            {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+                    "Accept": "application/json"
+                },
+                body: new URLSearchParams({
+                    clinic_name: form.elements.clinic_name.value.trim(),
+                    doctor_name: form.elements.doctor_name.value.trim(),
+                    mobile: form.elements.mobile.value.trim(),
+                    email: form.elements.email.value.trim(),
+                    city: form.elements.city.value.trim()
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.exc) {
+            throw new Error(
+                data.message || "Unable to submit your enquiry. Please try again."
+            );
+        }
+
+        form.reset();
+
+        if (success) {
+            success.hidden = false;
+            success.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }
+
+    } catch (err) {
+        console.error("Clovel trial enquiry failed:", err);
+
+        if (error) {
+            error.textContent =
+                err.message ||
+                "Unable to submit your enquiry. Please try again.";
+            error.hidden = false;
+        }
+    } finally {
+        submit.disabled = false;
+        submit.textContent = "Start My Free Trial";
+    }
+
     return false;
 }
 </script>
@@ -477,3 +662,37 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 {% endblock %}
+
+<script>
+/* CL0VEL_FINAL_INTERACTION_POLISH_20261220 */
+(function () {
+    "use strict";
+
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".clovel-hero-hotspot-workflow").forEach(function (link) {
+            link.addEventListener("click", function (event) {
+                var target = document.getElementById("workflow");
+
+                if (!target) {
+                    return;
+                }
+
+                event.preventDefault();
+                event.stopImmediatePropagation();
+
+                var header = document.querySelector(".clovel-nav");
+                var offset = header ? header.offsetHeight + 12 : 100;
+                var top =
+                    target.getBoundingClientRect().top +
+                    window.scrollY -
+                    offset;
+
+                window.scrollTo({
+                    top: Math.max(0, top),
+                    behavior: "smooth"
+                });
+            });
+        });
+    });
+})();
+</script>
