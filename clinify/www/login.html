@@ -453,6 +453,36 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+    function trustedHandoffDestination(value) {
+        if (typeof value !== "string" || !value) {
+            return null;
+        }
+
+        try {
+            const destination = new URL(value, window.location.origin);
+            const trustedOrigins = [
+                "https://clinify.salniz.com",
+                "http://clinify.localhost"
+            ];
+
+            if (trustedOrigins.indexOf(destination.origin) === -1) {
+                return null;
+            }
+
+            if (
+                destination.pathname !== "/api/method/clinify.saas.sso.begin_handoff" ||
+                destination.search ||
+                destination.hash
+            ) {
+                return null;
+            }
+
+            return destination.href;
+        } catch (err) {
+            return null;
+        }
+    }
+
     form.addEventListener("submit", async function (e) {
 
         e.preventDefault();
@@ -483,9 +513,8 @@ document.addEventListener("DOMContentLoaded", function () {
             console.log(data);
 
             if (data.message === "Logged In") {
-                const handoffDestination = sameOriginDestination(
-                    data.clinify_handoff_url,
-                    "/api/method/clinify.saas.sso.begin_handoff"
+                const handoffDestination = trustedHandoffDestination(
+                    data.clinify_handoff_url
                 );
 
                 if (handoffDestination) {

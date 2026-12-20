@@ -316,16 +316,18 @@ def redeem_handoff(reference=None, site=None, domain=None):
         frappe.throw(str(exc), frappe.PermissionError)
 
 
-@frappe.whitelist(allow_guest=True, methods=["POST"])
+@frappe.whitelist(allow_guest=True, methods=["GET"])
 def logout_to_control():
+    # End the tenant session, then bounce the browser to the control-site
+    # logout endpoint so the control session is terminated as well.
     frappe.local.login_manager.logout()
     frappe.db.commit()
-    # Logout the current session, then return to this site's public root.
-    host_url = (frappe.local.request.host_url or "").rstrip("/")
-    if not host_url:
-        host_url = _control_root_url().rstrip("/")
 
-    return host_url + "/"
+    frappe.local.response["type"] = "redirect"
+    frappe.local.response["location"] = (
+        _control_root_url().rstrip("/")
+        + "/api/method/clinify.saas.sso.logout_control_and_redirect"
+    )
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])

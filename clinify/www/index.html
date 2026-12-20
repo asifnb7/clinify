@@ -75,30 +75,7 @@
       <button
         class="clovel-login-submit"
         type="button"
-        onclick="(async function(event){event.preventDefault();event.stopPropagation();var u=document.getElementById('clovel-login-usr');var p=document.getElementById('clovel-login-pwd');var b=event.currentTarget;var m=document.getElementById('clovel-login-message');if(!u||!p||!u.value.trim()||!p.value){if(m){m.textContent='Please enter your username and password.';m.className='clovel-login-message is-error';}return false;}b.disabled=true;b.textContent='Logging in...';if(m){m.textContent='';m.className='clovel-login-message';}try{var r=await fetch('/api/method/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8','Accept':'application/json'},body:new URLSearchParams({usr:u.value.trim(),pwd:p.value})});var t=await r.text();var d;try{d=JSON.parse(t);}catch(e){throw new Error('Unable to process the login response.');}if(!r.ok||d.exc){throw new Error(d.message||'Invalid username or password.');}var handoffDestination = (function(value){
-    if (typeof value !== 'string' || !value) return null;
-    try {
-        var destination = new URL(value, window.location.origin);
-        var trustedOrigins = [
-            'https://clinify.salniz.com',
-            'http://clinify.localhost'
-        ];
-        if (trustedOrigins.indexOf(destination.origin) === -1) return null;
-        if (
-            destination.pathname !== '/api/method/clinify.saas.sso.begin_handoff' ||
-            destination.search ||
-            destination.hash
-        ) return null;
-        return destination.href;
-    } catch (err) {
-        return null;
-    }
-})(d.clinify_handoff_url);
-if (handoffDestination) {
-    window.location.assign(handoffDestination);
-} else {
-    window.location.assign(d.home_page || '/app');
-}}catch(e){if(m){m.textContent=e.message||'Unable to sign in.';m.className='clovel-login-message is-error';}b.disabled=false;b.textContent='Log In';}return false;})(event); return false;">
+        onclick="return window.clovelInlineLogin(event);">
         Log In
       </button>
 
@@ -306,7 +283,6 @@ function clovelTrialSubmit(event) {
     return false;
 }
 </script>
-{% endblock %}
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -473,3 +449,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
 })();
 </script>
+
+
+<script>
+/* CL0VEL_ENTER_LOGIN_FIX_20261220 */
+(function () {
+    "use strict";
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter") {
+            return;
+        }
+
+        var password = document.getElementById("clovel-login-pwd");
+
+        if (!password || document.activeElement !== password) {
+            return;
+        }
+
+        event.preventDefault();
+
+        if (typeof window.clovelInlineLogin === "function") {
+            window.clovelInlineLogin(event);
+        }
+    });
+})();
+</script>
+
+{% endblock %}

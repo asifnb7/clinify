@@ -1,59 +1,39 @@
 (function () {
     "use strict";
 
-    function clovelLogout() {
-        var app = this;
+    var LOGOUT_PATH = "/api/method/clinify.saas.sso.logout_to_control";
+    var navigating = false;
 
-        if (app.logged_out) {
+    function clovelLogout() {
+        if (navigating) {
             return;
         }
 
         frappe.confirm(
             __("Are you sure you want to log out?"),
             function () {
-                app.logged_out = true;
-
-                frappe.call({
-                    method: "clinify.saas.sso.logout_to_control",
-                    freeze: true,
-                    callback: function (response) {
-                        if (response && response.exc) {
-                            app.logged_out = false;
-                            frappe.msgprint(__("Could not end the session. Please try again."));
-                            return;
-                        }
-
-                        window.location.replace("/");
-                    },
-                    error: function () {
-                        app.logged_out = false;
-                        frappe.msgprint(__("Could not end the session. Please try again."));
-                    }
-                });
+                navigating = true;
+                window.location.assign(LOGOUT_PATH);
             }
         );
     }
 
-    function installClovelLogout() {
-        if (!window.frappe || !frappe.Application) {
+    function install() {
+        if (!window.frappe || !frappe.Application || !frappe.app) {
             return false;
         }
 
+        // Patch both the prototype and the live application instance.
+        // The live instance can otherwise shadow the prototype method.
         frappe.Application.prototype.logout = clovelLogout;
-        if (frappe.app) {
-            frappe.app.logout = clovelLogout;
-        }
+        frappe.app.logout = clovelLogout;
 
         return true;
     }
 
-    function waitForFrappeApplication() {
-        if (installClovelLogout()) {
-            return;
+    (function wait() {
+        if (!install()) {
+            window.setTimeout(wait, 100);
         }
-
-        window.setTimeout(waitForFrappeApplication, 100);
-    }
-
-    waitForFrappeApplication();
+    })();
 })();

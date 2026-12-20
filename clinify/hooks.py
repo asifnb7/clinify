@@ -74,9 +74,11 @@ app_include_css = [
 ]
 
 app_include_js = [
+    "/assets/clinify/js/clovel_workspace.js",
+
     "/assets/clinify/js/reception_route.js",
     "/assets/clinify/js/tenant_security.js",
-    "/assets/clinify/js/clinify_logout.js?v=2",
+    "/assets/clinify/js/clinify_logout.js?v=3",
     "/assets/clinify/js/tenant_branding.js",
 ]
 
