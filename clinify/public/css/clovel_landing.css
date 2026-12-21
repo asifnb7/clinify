@@ -3228,9 +3228,7 @@ a.clovel-brand img {
 
 /* ---------- SUPPORT ---------- */
 
-.clovel-support {
-    display: none !important;
-}
+/* Support section is intentionally visible. */
 
 /* ---------- FOOTER ---------- */
 
@@ -4432,4 +4430,244 @@ body {
     .clovel-footer small {
         grid-column: auto !important;
     }
+}
+
+/* ============================================================
+   CLOVE​L FINAL FRONTEND REPAIR — 2026-12-20
+   Hero workflow CTA + footer logo.
+   No login/SSO behavior changed.
+   ============================================================ */
+
+/*
+ * The hero artwork contains the visible "See How Clovel Works"
+ * button. This transparent hit area follows the artwork itself
+ * and therefore scales with the banner.
+ */
+.clovel-container.clovel-hero-click-container {
+    position: relative !important;
+}
+
+.clovel-container.clovel-hero-click-container
+.clovel-hero-hotspot-workflow {
+    position: absolute !important;
+    left: 21% !important;
+    top: 67% !important;
+    width: 20% !important;
+    height: 14% !important;
+    z-index: 30 !important;
+    display: block !important;
+    cursor: pointer !important;
+}
+
+/* Keep the existing Start Your Free Trial hotspot above the artwork. */
+.clovel-container.clovel-hero-click-container
+.clovel-hero-hotspot-trial {
+    z-index: 30 !important;
+    cursor: pointer !important;
+}
+
+/* Footer: show the actual Clovel logo; do not invert it. */
+.clovel-footer-brand img {
+    display: block !important;
+    width: 78px !important;
+    height: 78px !important;
+    max-width: 78px !important;
+    object-fit: contain !important;
+    filter: none !important;
+}
+
+/* Footer wording must remain Clovel. */
+.clovel-footer-contact strong {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+}
+
+@media (max-width: 700px) {
+    .clovel-footer-brand img {
+        width: 62px !important;
+        height: 62px !important;
+        max-width: 62px !important;
+    }
+
+    .clovel-container.clovel-hero-click-container
+    .clovel-hero-hotspot-workflow {
+        left: 20% !important;
+        top: 66% !important;
+        width: 22% !important;
+        height: 16% !important;
+    }
+}
+
+/* ============================================================
+   CLOVE​L FINAL MICRO-POLISH — 2026-12-20
+   Typography + hero workflow hotspot only.
+   No login/SSO/trial behavior changed.
+   ============================================================ */
+
+/* Section eyebrow labels — slightly larger and clearer */
+.clovel-section-heading > span {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.25px !important;
+    line-height: 1.25 !important;
+}
+
+/* Workflow steps — slightly larger for readability */
+.clovel-workflow-step strong {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+}
+
+.clovel-workflow-step b {
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+}
+
+.clovel-workflow-step small {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+}
+
+/* Feature icons — keep the existing approved four,
+   but give all six consistent visual weight */
+.clovel-feature-icon svg {
+    width: 32px !important;
+    height: 32px !important;
+    stroke-width: 2 !important;
+}
+
+/* Hero transparent click areas must remain above the artwork */
+.clovel-hero-click-container {
+    position: relative !important;
+}
+
+.clovel-hero-hotspot {
+    z-index: 50 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+/* Specifically guarantee the workflow CTA is clickable */
+.clovel-hero-hotspot-workflow {
+    z-index: 60 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+@media (max-width: 700px) {
+    .clovel-section-heading > span {
+        font-size: 14px !important;
+    }
+
+    .clovel-workflow-step b {
+        font-size: 14px !important;
+    }
+
+    .clovel-workflow-step small {
+        font-size: 11px !important;
+    }
+
+    .clovel-feature-icon svg {
+        width: 30px !important;
+        height: 30px !important;
+    }
+}
+
+/* ============================================================
+   CLOVE​L NAV + DEPARTMENT REPAIR — 2026-12-20
+   ============================================================ */
+
+.clovel-nav-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 18px !important;
+}
+
+.clovel-phone {
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+    order: 1 !important;
+}
+
+.clovel-login {
+    order: 2 !important;
+}
+
+.clovel-nav-actions .clovel-trial-trigger {
+    order: 3 !important;
+}
+
+.clovel-support-copy {
+    max-width: 700px !important;
+    margin: 10px auto 24px !important;
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+}
+
+.clovel-trial-department select {
+    width: 100% !important;
+    min-height: 50px !important;
+    padding: 0 16px !important;
+    border: 1px solid rgba(40, 92, 150, 0.18) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #18324b !important;
+    font-size: 16px !important;
+    font-family: inherit !important;
+}
+
+@media (max-width: 700px) {
+    .clovel-nav-actions {
+        gap: 8px !important;
+    }
+
+    .clovel-phone {
+        font-size: 13px !important;
+    }
+
+    .clovel-support-copy {
+        font-size: 15px !important;
+    }
+}
+
+/* CLOVEL_FINAL_FRONTEND_LAYOUT_20261220 */
+
+.clovel-nav-actions .clovel-phone {
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+}
+
+.clovel-trial-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.clovel-trial-city,
+.clovel-trial-department {
+    grid-column: auto !important;
+}
+
+@media (max-width: 700px) {
+    .clovel-nav-actions .clovel-phone {
+        font-size: 14px !important;
+        font-weight: 800 !important;
+    }
+
+    .clovel-trial-form {
+        grid-template-columns: 1fr !important;
+    }
+
+    .clovel-trial-city,
+    .clovel-trial-department {
+        grid-column: auto !important;
+    }
+}
+
+
+/* CLOVEL_NATIVE_ANCHOR_NAV_20261221 */
+
+#features,
+#workflow,
+#support {
+    scroll-margin-top: 108px;
 }
