@@ -49,7 +49,9 @@ class TestClinifySso(unittest.TestCase):
         with patch.object(sso, "_secret", return_value=b"test-secret"):
             assertion = sso._encode(payload)
             self.assertEqual(sso._decode(assertion), payload)
-            for value in (assertion[:-1] + "0", "***.signature", "__8.signature", "not-an-assertion"):
+            tampered_signature_char = "0" if assertion[-1] != "0" else "1"
+            tampered_assertion = assertion[:-1] + tampered_signature_char
+            for value in (tampered_assertion, "***.signature", "__8.signature", "not-an-assertion"):
                 with self.assertRaises(RuntimeError): sso._decode(value)
             payload["exp"] = int(time.time()) - 1
             with self.assertRaises(RuntimeError): sso._decode(sso._encode(payload))
@@ -86,6 +88,7 @@ class TestClinifySso(unittest.TestCase):
             login_manager=LoginManager.__new__(LoginManager),
             session=SimpleNamespace(user="admin@example.invalid", sid="tenant-session"),
             request=object(),
+            response={},
         )
 
         with patch.object(sso.frappe, "local", local), patch.object(
@@ -105,7 +108,8 @@ class TestClinifySso(unittest.TestCase):
             "_control_url",
             return_value="https://clinify.salniz.com/tenant-path",
         ):
-            destination = sso.logout_to_control()
+            sso.logout_to_control()
+        destination = local.response["location"]
 
         delete_session.assert_called_once_with(
             "tenant-session",
