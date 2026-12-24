@@ -628,7 +628,11 @@ def _ensure_admin_user(
                     "role": CLINIFY_ADMIN_ROLE,
                 },
             )
-            user.save(ignore_permissions=True)
+
+        if user.default_workspace != "Healthcare":
+            user.default_workspace = "Healthcare"
+
+        user.save(ignore_permissions=True)
 
         frappe.db.commit()
         return user
@@ -648,6 +652,7 @@ def _ensure_admin_user(
         "last_name": last_name,
         "enabled": 1,
         "user_type": "System User",
+        "default_workspace": "Healthcare",
         "send_welcome_email": 0,
         "roles": [
             {
