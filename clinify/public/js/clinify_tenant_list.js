@@ -1,10 +1,142 @@
+const TENANT_COLUMN_OPTIONS = [
+    { fieldname: "admin_user", label: __("Admin/User") },
+    { fieldname: "plan", label: __("Plan") },
+    { fieldname: "subscription_end_date", label: __("Valid Until") },
+    { fieldname: "tenant_storage", label: __("Storage") },
+    { fieldname: "tenant_last_login", label: __("Last Login") },
+    { fieldname: "tenant_last_activity", label: __("Last Activity") },
+    { fieldname: "tenant_usage_status", label: __("Status") },
+    { fieldname: "days_remaining", label: __("Days Left") },
+    { fieldname: "clinic_status", label: __("Clinic Status") },
+];
+
+const DEFAULT_TENANT_COLUMNS = [
+    "plan",
+    "admin_user",
+    "tenant_storage",
+    "tenant_last_activity",
+];
+
+const TENANT_COLUMNS_STORAGE_KEY = "clinify.tenant_list.columns";
+
+const normalize_tenant_columns = (columns) =>
+    TENANT_COLUMN_OPTIONS
+        .map(({ fieldname }) => fieldname)
+        .filter((fieldname) => columns.includes(fieldname));
+
+const TENANT_COLUMN_ORDER = [
+    "plan",
+    "subscription_end_date",
+    "days_remaining",
+    "clinic_status",
+    "admin_user",
+    "tenant_storage",
+    "tenant_last_login",
+    "tenant_last_activity",
+    "tenant_usage_status",
+];
+
+let tenant_usage_by_name = {};
+
+const escape_tenant_html = (value) =>
+    frappe.utils.escape_html(value == null ? "" : String(value));
+
+/*
+ * Native checkbox field for the Tenant Columns dialog.
+ *
+ * We intentionally do not use Frappe MultiCheck here.
+ * The selected values are read directly from the native
+ * checkbox inputs when Apply is pressed.
+ */
+const tenant_column_checkbox_field = (selected_columns) => ({
+    fieldname: "tenant_columns",
+    fieldtype: "HTML",
+    options: `
+        <div
+            class="clinify-tenant-column-options"
+            role="group"
+            aria-label="${escape_tenant_html(__("Optional Columns"))}"
+        >
+            ${TENANT_COLUMN_OPTIONS.map((column) => {
+                const checked = selected_columns.includes(column.fieldname)
+                    ? " checked"
+                    : "";
+
+                return `
+                    <label class="clinify-tenant-column-option">
+                        <input
+                            type="checkbox"
+                            data-tenant-column="${escape_tenant_html(column.fieldname)}"
+                            ${checked}
+                        >
+                        <span class="clinify-tenant-column-label">
+                            ${escape_tenant_html(column.label)}
+                        </span>
+                    </label>
+                `;
+            }).join("")}
+        </div>
+    `,
+});
+
+const selected_tenant_columns_from_dialog = (dialog) =>
+    dialog.$wrapper
+        .find('input[type="checkbox"][data-tenant-column]:checked')
+        .map(function () {
+            return this.dataset.tenantColumn;
+        })
+        .get();
+
+const format_tenant_storage = (bytes) => {
+    if (bytes == null) return __("Unavailable");
+    if (bytes < 1024) return `${bytes} B`;
+
+    const units = ["KB", "MB", "GB", "TB"];
+    let size = bytes / 1024;
+    let unit = units[0];
+
+    for (let index = 1; size >= 1024 && index < units.length; index += 1) {
+        size /= 1024;
+        unit = units[index];
+    }
+
+    return `${size.toFixed(size >= 10 ? 0 : 1)} ${unit}`;
+};
+
+const format_tenant_timestamp = (value) =>
+    value ? frappe.datetime.str_to_user(value) : __("Never");
+
+const format_tenant_age = (days) => {
+    if (days == null) {
+        return "";
+    }
+
+    return `${days} ${days === 1 ? __("day") : __("days")} ${__("ago")}`;
+};
+
+const tenant_days_remaining = (end_date) => {
+    if (!end_date) {
+        return null;
+    }
+
+    const today = frappe.datetime.str_to_obj(frappe.datetime.get_today());
+    const expiry = frappe.datetime.str_to_obj(end_date);
+    const milliseconds_per_day = 24 * 60 * 60 * 1000;
+
+    return Math.ceil((expiry - today) / milliseconds_per_day);
+};
+
 frappe.listview_settings["Clinify Tenant"] = {
     hide_name_column: true,
 
+    get_form_link(doc) {
+        return `/app/clinify-tenant/${encodeURIComponent(cstr(doc.name))}`;
+    },
+
     /*
-     * Only the seven approved business columns are displayed.
-     * Provisioning remains a DocType field but is intentionally
-     * not part of this registry view.
+     * The three identity columns are always visible. The remaining
+     * visible columns follow the user's saved selection.
+     * Usage columns are added only when selected in the Columns menu.
      */
     add_fields: [
         "tenant_id",
@@ -14,6 +146,8 @@ frappe.listview_settings["Clinify Tenant"] = {
         "subscription_end_date",
         "days_remaining",
         "clinic_status",
+        "administrator_name",
+        "administrator_email",
     ],
 
     get_indicator(doc) {
@@ -54,16 +188,167 @@ frappe.listview_settings["Clinify Tenant"] = {
 
     onload(listview) {
         /*
-         * ------------------------------------------------------------
-         * Explicit seven-column registry.
-         *
          * Frappe's row checkbox/action controls remain outside
          * .level-left. Therefore this grid contains ONLY the actual
          * tenant data columns.
-         * ------------------------------------------------------------
          */
         const original_setup_columns =
             listview.setup_columns.bind(listview);
+
+        let selected_columns = DEFAULT_TENANT_COLUMNS.slice();
+        try {
+            const saved = window.localStorage.getItem(
+                TENANT_COLUMNS_STORAGE_KEY
+            );
+            if (saved !== null) {
+                const parsed = JSON.parse(saved);
+                if (!Array.isArray(parsed)) {
+                    throw new TypeError("Saved tenant columns are not an array.");
+                }
+                selected_columns = normalize_tenant_columns(parsed);
+            }
+        } catch (error) {
+            console.error("Unable to load saved Tenant List columns.", error);
+            frappe.msgprint({
+                title: __("Unable to Load Columns"),
+                message: __(
+                    "Using the default tenant columns because the saved preference could not be read."
+                ),
+                indicator: "orange",
+            });
+        }
+        let columns_ready = false;
+
+        const usage_cache = new Map();
+
+        const storage_widths = {
+            tenant_id: "125px",
+            tenant_name: "minmax(170px, 1.25fr)",
+            site_name: "minmax(180px, 1.35fr)",
+            plan: "125px",
+            subscription_end_date: "120px",
+            days_remaining: "90px",
+            clinic_status: "105px",
+            admin_user: "minmax(180px, 1.2fr)",
+            tenant_storage: "115px",
+            tenant_last_login: "135px",
+            tenant_last_activity: "minmax(100px, 0.9fr)",
+            tenant_usage_status: "155px",
+        };
+
+        const needs_usage = () =>
+            selected_columns.some((fieldname) =>
+                [
+                    "tenant_storage",
+                    "tenant_last_login",
+                    "tenant_last_activity",
+                    "tenant_usage_status",
+                ].includes(fieldname)
+            );
+
+        const apply_grid_columns = () => {
+            const template = listview.columns
+                .map(
+                    (column) =>
+                        storage_widths[column.df.fieldname] ||
+                        "minmax(110px, 1fr)"
+                )
+                .join(" ");
+
+            listview.$result
+                .find(
+                    ".list-row-head .level-left, .list-row .level-left"
+                )
+                .each(function () {
+                    this.style.setProperty(
+                        "grid-template-columns",
+                        template,
+                        "important"
+                    );
+                });
+        };
+
+        const update_usage = () => {
+            if (
+                !columns_ready ||
+                !needs_usage() ||
+                !listview.data.length
+            ) {
+                return;
+            }
+
+            const tenant_names = listview.data.map((doc) => doc.name);
+            const include_storage =
+                selected_columns.includes("tenant_storage");
+
+            const cache_key = JSON.stringify([
+                tenant_names,
+                include_storage,
+            ]);
+
+            if (usage_cache.has(cache_key)) {
+                const cached = usage_cache.get(cache_key);
+
+                if (cached) {
+                    tenant_usage_by_name = cached;
+                }
+
+                return;
+            }
+
+            usage_cache.set(cache_key, null);
+
+            frappe.call({
+                method:
+                    "clinify.clinify.doctype.clinify_tenant.clinify_tenant.get_tenant_usage",
+                args: {
+                    tenant_names: JSON.stringify(tenant_names),
+                    include_storage,
+                },
+            })
+                .then((response) => {
+                    const results =
+                        response.message &&
+                        response.message.tenants;
+
+                    if (!results) {
+                        usage_cache.delete(cache_key);
+
+                        frappe.msgprint({
+                            title: __("Tenant Usage Unavailable"),
+                            message: __(
+                                "The tenant usage response was empty."
+                            ),
+                            indicator: "red",
+                        });
+
+                        return;
+                    }
+
+                    tenant_usage_by_name = {
+                        ...tenant_usage_by_name,
+                        ...results,
+                    };
+
+                    usage_cache.set(
+                        cache_key,
+                        tenant_usage_by_name
+                    );
+
+                    listview.render();
+                })
+                .catch(() => {
+                    usage_cache.delete(cache_key);
+
+                    frappe.msgprint({
+                        title: __("Tenant Usage Unavailable"),
+                        message: __(
+                            "Unable to load tenant usage. Please refresh the list and try again."
+                        ),
+                        indicator: "red",
+                    });
+                });
+        };
 
         listview.setup_columns = function () {
             original_setup_columns();
@@ -77,16 +362,64 @@ frappe.listview_settings["Clinify Tenant"] = {
             const tenant_name = get_df("tenant_name");
             const site_name = get_df("site_name");
             const plan = get_df("plan");
+
             const subscription_end_date =
                 get_df("subscription_end_date");
+
             const days_remaining =
                 get_df("days_remaining");
-            const clinic_status =
+
+            const clinic_status_df =
                 get_df("clinic_status");
+
+            const clinic_status =
+                selected_columns.includes("tenant_usage_status")
+                    ? {
+                          ...clinic_status_df,
+                          label: __("Clinic Status"),
+                      }
+                    : clinic_status_df;
+
+            const fields = {
+                plan,
+                subscription_end_date,
+                days_remaining,
+                clinic_status,
+
+                admin_user: {
+                    fieldname: "admin_user",
+                    fieldtype: "Data",
+                    label: __("Admin/User"),
+                },
+
+                tenant_storage: {
+                    fieldname: "tenant_storage",
+                    fieldtype: "Data",
+                    label: __("Storage"),
+                },
+
+                tenant_last_login: {
+                    fieldname: "tenant_last_login",
+                    fieldtype: "Data",
+                    label: __("Last Login"),
+                },
+
+                tenant_last_activity: {
+                    fieldname: "tenant_last_activity",
+                    fieldtype: "Data",
+                    label: __("Last Activity"),
+                },
+
+                tenant_usage_status: {
+                    fieldname: "tenant_usage_status",
+                    fieldtype: "Data",
+                    label: __("Status"),
+                },
+            };
 
             this.columns = [
                 {
-                    type: "Subject",
+                    type: "Field",
                     df: tenant_id,
                 },
                 {
@@ -97,28 +430,271 @@ frappe.listview_settings["Clinify Tenant"] = {
                     type: "Field",
                     df: site_name,
                 },
-                {
+
+                ...TENANT_COLUMN_ORDER.filter((fieldname) =>
+                    selected_columns.includes(fieldname)
+                ).map((fieldname) => ({
                     type: "Field",
-                    df: plan,
-                },
-                {
-                    type: "Field",
-                    df: subscription_end_date,
-                },
-                {
-                    type: "Field",
-                    df: days_remaining,
-                },
-                {
-                    type: "Field",
-                    df: clinic_status,
-                },
+                    df: fields[fieldname],
+                })),
             ];
         };
 
         listview.setup_columns();
         listview.render_header(true);
+        apply_grid_columns();
 
+        const original_render =
+            listview.render.bind(listview);
+
+        listview.render = function () {
+            const result = original_render();
+
+            apply_grid_columns();
+            update_usage();
+
+            return result;
+        };
+
+        const original_get_header_html =
+            listview.get_header_html.bind(listview);
+
+        listview.get_header_html = function () {
+            let html = original_get_header_html();
+
+            TENANT_COLUMN_OPTIONS.forEach(({ fieldname }) => {
+                if (
+                    fieldname.startsWith("tenant_") ||
+                    fieldname === "admin_user"
+                ) {
+                    html = html.replace(
+                        `data-sort-by="${fieldname}"`,
+                        ""
+                    );
+                }
+            });
+
+            return html;
+        };
+
+        const save_column_selection = (columns) => {
+            const selected = normalize_tenant_columns(columns);
+            try {
+                window.localStorage.setItem(
+                    TENANT_COLUMNS_STORAGE_KEY,
+                    JSON.stringify(selected)
+                );
+            } catch (error) {
+                console.error("Unable to save Tenant List columns.", error);
+                frappe.msgprint({
+                    title: __("Unable to Save Columns"),
+                    message: __(
+                        "Your column selection could not be saved in this browser."
+                    ),
+                    indicator: "red",
+                });
+                return false;
+            }
+
+            selected_columns = selected;
+            columns_ready = true;
+            listview.setup_columns();
+            listview.render_header(true);
+            listview.render();
+            return true;
+        };
+
+        /*
+         * ------------------------------------------------------------
+         * TENANT COLUMNS DIALOG
+         * ------------------------------------------------------------
+         *
+         * Use native HTML checkboxes instead of Frappe MultiCheck.
+         *
+         * This guarantees:
+         *   1. Multiple selections remain checked.
+         *   2. The checkmark is rendered by the browser.
+         *   3. The dialog remains two-column.
+         *   4. Apply reads every checked option directly.
+         * ------------------------------------------------------------
+         */
+        listview.page.add_inner_button(
+            __("Columns"),
+            () => {
+                const dialog = new frappe.ui.Dialog({
+                    title: __("Tenant Columns"),
+
+                    fields: [
+                        {
+                            fieldname: "tenant_columns",
+                            fieldtype: "HTML",
+                            label: __("Optional Columns"),
+                            options: `
+                                <div class="clinify-tenant-columns-field">
+                                    <div
+                                        class="clinify-tenant-column-options"
+                                        role="group"
+                                        aria-label="${escape_tenant_html(
+                                            __("Optional Columns")
+                                        )}"
+                                    >
+                                        ${TENANT_COLUMN_OPTIONS.map(
+                                            (column) => {
+                                                const checked =
+                                                    selected_columns.includes(
+                                                        column.fieldname
+                                                    )
+                                                        ? " checked"
+                                                        : "";
+
+                                                return `
+                                                    <label
+                                                        class="clinify-tenant-column-option"
+                                                    >
+                                                        <input
+                                                            type="checkbox"
+                                                            data-tenant-column="${escape_tenant_html(
+                                                                column.fieldname
+                                                            )}"
+                                                            ${checked}
+                                                        >
+                                                        <span class="clinify-tenant-column-label">
+                                                            ${escape_tenant_html(
+                                                                column.label
+                                                            )}
+                                                        </span>
+                                                    </label>
+                                                `;
+                                            }
+                                        ).join("")}
+                                    </div>
+                                </div>
+                            `,
+                        },
+                    ],
+                });
+
+                dialog.set_primary_action(
+                    __("Apply"),
+                    () => {
+                        const selected =
+                            selected_tenant_columns_from_dialog(
+                                dialog
+                            );
+
+                        if (save_column_selection(selected)) {
+                            dialog.hide();
+                        }
+                    }
+                );
+
+                dialog.set_secondary_action_label(
+                    __("Reset to Default")
+                );
+                dialog.set_secondary_action(() => {
+                    if (
+                        save_column_selection(
+                            DEFAULT_TENANT_COLUMNS.slice()
+                        )
+                    ) {
+                        dialog.hide();
+                    }
+                });
+
+                dialog.show();
+
+                /*
+                 * Native checkbox styling.
+                 *
+                 * Explicitly restore the browser checkbox appearance
+                 * so the checked state is visually obvious.
+                 */
+                const dialog_style_id =
+                    "clinify-tenant-columns-dialog-style";
+
+                const existing_style =
+                    document.getElementById(dialog_style_id);
+
+                if (existing_style) {
+                    existing_style.remove();
+                }
+
+                const dialog_style =
+                    document.createElement("style");
+
+                dialog_style.id = dialog_style_id;
+
+                dialog_style.textContent = `
+                    .modal-dialog:has(
+                        .clinify-tenant-column-options
+                    ) {
+                        max-width: 620px !important;
+                    }
+
+                    .clinify-tenant-columns-field {
+                        width: 100%;
+                        padding: 4px 0 8px;
+                    }
+
+                    .clinify-tenant-column-options {
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        column-gap: 42px;
+                        row-gap: 14px;
+                        width: 100%;
+                    }
+
+                    .clinify-tenant-column-option {
+                        display: flex !important;
+                        align-items: center !important;
+                        gap: 10px !important;
+                        min-width: 0 !important;
+                        margin: 0 !important;
+                        padding: 2px 0 !important;
+                        cursor: pointer !important;
+                        user-select: none !important;
+                    }
+
+                    .clinify-tenant-column-option
+                        input[type="checkbox"] {
+                        appearance: auto !important;
+                        -webkit-appearance: checkbox !important;
+                        display: inline-block !important;
+                        position: static !important;
+                        width: 16px !important;
+                        height: 16px !important;
+                        min-width: 16px !important;
+                        min-height: 16px !important;
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        opacity: 1 !important;
+                        visibility: visible !important;
+                        pointer-events: auto !important;
+                    }
+
+                    .clinify-tenant-column-label {
+                        display: inline-block !important;
+                        min-width: 0 !important;
+                        line-height: 1.35 !important;
+                        cursor: pointer !important;
+                    }
+
+                    @media (max-width: 600px) {
+                        .clinify-tenant-column-options {
+                            grid-template-columns: 1fr;
+                            column-gap: 0;
+                        }
+                    }
+                `;
+
+                document.head.appendChild(dialog_style);
+            }
+        );
+
+        columns_ready = true;
+        listview.setup_columns();
+        listview.render_header(true);
+        listview.render();
 
         /*
          * ------------------------------------------------------------
@@ -135,7 +711,8 @@ frappe.listview_settings["Clinify Tenant"] = {
             old_style.remove();
         }
 
-        const style = document.createElement("style");
+        const style =
+            document.createElement("style");
 
         style.id = style_id;
 
@@ -145,19 +722,18 @@ frappe.listview_settings["Clinify Tenant"] = {
              * TENANT REGISTRY — MAIN GRID
              * ========================================================
              *
-             * EXACTLY seven tenant data columns:
+             * The default is exactly seven tenant data columns:
              *
              * Tenant ID
              * Clinic Name
              * Tenant Site
              * Plan
-             * Valid Until
-             * Days Left
-             * Status
+             * Admin/User
+             * Storage
+             * Last Activity
              *
-             * The Frappe checkbox and row action controls are NOT
-             * part of .level-left and therefore do not consume
-             * these seven grid columns.
+             * Optional columns follow the user's saved selection.
+             * Frappe checkbox and row actions are outside .level-left.
              */
 
             .list-row-head .level-left,
@@ -169,9 +745,9 @@ frappe.listview_settings["Clinify Tenant"] = {
                     minmax(170px, 1.25fr)
                     minmax(180px, 1.35fr)
                     125px
-                    120px
-                    90px
-                    105px !important;
+                    minmax(180px, 1.2fr)
+                    115px
+                    minmax(100px, 0.9fr) !important;
 
                 align-items: center !important;
 
@@ -186,10 +762,25 @@ frappe.listview_settings["Clinify Tenant"] = {
                 overflow: visible !important;
             }
 
-
             /*
              * Every tenant cell is one grid item.
              */
+
+            .list-row .level-left {
+                width: calc(100% - 44px) !important;
+                min-width: 0 !important;
+            }
+
+            .list-row .level-right {
+                flex: 0 0 auto !important;
+                width: 44px !important;
+                min-width: 44px !important;
+            }
+
+            .list-row-head .level-left {
+                width: 100% !important;
+                min-width: 0 !important;
+            }
 
             .list-row-head .list-row-col,
             .list-row .level-left > .list-row-col {
@@ -214,7 +805,6 @@ frappe.listview_settings["Clinify Tenant"] = {
 
                 text-overflow: clip !important;
             }
-
 
             /*
              * ========================================================
@@ -248,7 +838,6 @@ frappe.listview_settings["Clinify Tenant"] = {
                 text-overflow: clip !important;
             }
 
-
             /*
              * ========================================================
              * DATA ROWS
@@ -276,21 +865,35 @@ frappe.listview_settings["Clinify Tenant"] = {
                 line-height: 1.35 !important;
 
                 white-space: normal !important;
-
-                word-break: normal !important;
                 overflow-wrap: anywhere !important;
-
-                overflow: hidden !important;
-
+                word-break: break-word !important;
+                overflow: visible !important;
                 text-overflow: clip !important;
             }
-
 
             /*
              * ========================================================
              * FORCE WRAP INSIDE FRAPPE INTERNAL CONTENT
              * ========================================================
              */
+
+            .clinify-tenant-admin-name,
+            .clinify-tenant-admin-email {
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                white-space: normal !important;
+                overflow-wrap: anywhere !important;
+                word-break: normal !important;
+            }
+
+            .clinify-tenant-admin-name {
+                font-weight: 500 !important;
+            }
+
+            .clinify-tenant-admin-email {
+                margin-left: 0 !important;
+            }
 
             .list-row .list-row-col .ellipsis,
             .list-row .list-row-col a.ellipsis,
@@ -316,7 +919,6 @@ frappe.listview_settings["Clinify Tenant"] = {
 
                 line-height: 1.35 !important;
             }
-
 
             /*
              * ========================================================
@@ -362,7 +964,6 @@ frappe.listview_settings["Clinify Tenant"] = {
 
                 font-weight: 600 !important;
             }
-
 
             /*
              * ========================================================
@@ -411,7 +1012,6 @@ frappe.listview_settings["Clinify Tenant"] = {
                 font-weight: 600 !important;
             }
 
-
             /*
              * ========================================================
              * SITE / PLAN / VALID UNTIL
@@ -437,16 +1037,15 @@ frappe.listview_settings["Clinify Tenant"] = {
                 overflow-wrap: anywhere !important;
             }
 
-
             /*
              * ========================================================
              * DAYS LEFT
              * ========================================================
              */
 
-            .list-row-head .list-row-col:nth-child(6),
+            .list-row-head .list-row-col[data-fieldname="days_remaining"],
             .list-row .level-left
-                > .list-row-col:nth-child(6) {
+                > .list-row-col[data-fieldname="days_remaining"] {
                 justify-content: center !important;
 
                 text-align: center !important;
@@ -458,7 +1057,6 @@ frappe.listview_settings["Clinify Tenant"] = {
 
                 overflow: visible !important;
             }
-
 
             /*
              * ========================================================
@@ -466,9 +1064,9 @@ frappe.listview_settings["Clinify Tenant"] = {
              * ========================================================
              */
 
-            .list-row-head .list-row-col:nth-child(7),
+            .list-row-head .list-row-col[data-fieldname="clinic_status"],
             .list-row .level-left
-                > .list-row-col:nth-child(7) {
+                > .list-row-col[data-fieldname="clinic_status"] {
                 justify-content: center !important;
 
                 text-align: center !important;
@@ -482,7 +1080,7 @@ frappe.listview_settings["Clinify Tenant"] = {
             }
 
             .list-row .level-left
-                > .list-row-col:nth-child(7)
+                > .list-row-col[data-fieldname="clinic_status"]
                 .indicator-pill {
                 display: inline-flex !important;
 
@@ -496,6 +1094,35 @@ frappe.listview_settings["Clinify Tenant"] = {
                 max-width: 100% !important;
             }
 
+            /*
+             * ========================================================
+             * LAST ACTIVITY
+             * ========================================================
+             */
+
+            .list-row-head
+                .list-row-col[data-fieldname="tenant_last_activity"],
+            .list-row .level-left
+                > .list-row-col[data-fieldname="tenant_last_activity"] {
+                justify-content: flex-start !important;
+                text-align: left !important;
+                min-width: 0 !important;
+                white-space: normal !important;
+                overflow-wrap: anywhere !important;
+                word-break: normal !important;
+                overflow: hidden !important;
+                text-overflow: clip !important;
+            }
+
+            .list-row .level-left
+                > .list-row-col[data-fieldname="tenant_last_activity"] > * {
+                display: block !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                white-space: normal !important;
+                overflow-wrap: anywhere !important;
+                word-break: normal !important;
+            }
 
             /*
              * ========================================================
@@ -614,7 +1241,6 @@ frappe.listview_settings["Clinify Tenant"] = {
                 border-radius: 10px !important;
             }
 
-
             /*
              * ========================================================
              * INTERNAL NAME FIELD
@@ -624,7 +1250,6 @@ frappe.listview_settings["Clinify Tenant"] = {
             .list-row-col[data-fieldname="name"] {
                 display: none !important;
             }
-
 
             /*
              * ========================================================
@@ -639,16 +1264,12 @@ frappe.listview_settings["Clinify Tenant"] = {
                     max-width: 225px !important;
                 }
 
-                .list-row-head .level-left,
+                .list-row-head .level-left {
+                    width: 100% !important;
+                }
+
                 .list-row .level-left {
-                    grid-template-columns:
-                        115px
-                        minmax(145px, 1.2fr)
-                        minmax(155px, 1.3fr)
-                        115px
-                        110px
-                        80px
-                        100px !important;
+                    width: calc(100% - 44px) !important;
                 }
             }
         `;
@@ -657,28 +1278,141 @@ frappe.listview_settings["Clinify Tenant"] = {
     },
 
     formatters: {
-        days_remaining(value, df, doc) {
-            const end_date = doc.subscription_end_date;
+        subscription_end_date(value, df, doc) {
+            const formatted = frappe.format(value, df, null, doc);
+            const daysRemaining = tenant_days_remaining(value);
 
-            if (!end_date) {
-                return "";
+            return daysRemaining !== null && daysRemaining <= 30
+                ? `<span class="text-danger">${escape_tenant_html(formatted)}</span>`
+                : escape_tenant_html(formatted);
+        },
+
+        tenant_id(value, df, doc) {
+            return `<a href="/app/clinify-tenant/${encodeURIComponent(
+                cstr(doc.name)
+            )}">${escape_tenant_html(value)}</a>`;
+        },
+
+        tenant_name(value, df, doc) {
+            return `<a href="/app/clinify-tenant/${encodeURIComponent(
+                cstr(doc.name)
+            )}">${escape_tenant_html(value)}</a>`;
+        },
+
+        admin_user(value, df, doc) {
+            const name =
+                doc.administrator_name ||
+                doc.administrator_email ||
+                "";
+
+            const email = doc.administrator_name
+                ? doc.administrator_email
+                : "";
+
+            return `
+                <span class="clinify-tenant-admin-name">
+                    ${escape_tenant_html(name)}
+                </span>${
+                    email
+                        ? `<span class="clinify-tenant-admin-email"> ${escape_tenant_html(
+                              email
+                          )}</span>`
+                        : ""
+                }
+            `;
+        },
+
+        tenant_storage(value, df, doc) {
+            const usage =
+                tenant_usage_by_name[doc.name];
+
+            return usage
+                ? escape_tenant_html(
+                      format_tenant_storage(
+                          usage.storage_bytes
+                      )
+                  )
+                : __("Loading");
+        },
+
+        tenant_last_login(value, df, doc) {
+            const usage =
+                tenant_usage_by_name[doc.name];
+
+            return usage
+                ? escape_tenant_html(
+                      format_tenant_timestamp(
+                          usage.last_login
+                      )
+                  )
+                : __("Loading");
+        },
+
+        tenant_last_activity(value, df, doc) {
+            const usage =
+                tenant_usage_by_name[doc.name];
+
+            if (!usage) {
+                return __("Loading");
             }
 
-            const today = frappe.datetime.str_to_obj(
-                frappe.datetime.get_today()
-            );
+            if (!usage.last_activity) {
+                return __("Never");
+            }
 
-            const expiry = frappe.datetime.str_to_obj(
-                end_date
+            return escape_tenant_html(
+                format_tenant_age(
+                    usage.activity_age_days
+                )
             );
+        },
 
-            const milliseconds_per_day =
-                24 * 60 * 60 * 1000;
+        tenant_usage_status(value, df, doc) {
+            const usage =
+                tenant_usage_by_name[doc.name];
 
-            return Math.ceil(
-                (expiry - today) /
-                milliseconds_per_day
-            );
+            if (!usage) {
+                return __("Loading");
+            }
+
+            const status =
+                usage.status || __("Never Used");
+
+            const status_style = {
+                Active: {
+                    color: "green",
+                    icon: "🟢",
+                },
+
+                "At Risk": {
+                    color: "orange",
+                    icon: "🟠",
+                },
+
+                Dormant: {
+                    color: "red",
+                    icon: "🔴",
+                },
+
+                "Never Used": {
+                    color: "gray",
+                    icon: "⚪",
+                },
+            }[status] || {
+                color: "gray",
+                icon: "⚪",
+            };
+
+            return `
+                <span class="indicator-pill ${status_style.color}">
+                    ${status_style.icon}
+                    ${escape_tenant_html(status)}
+                </span>
+            `;
+        },
+
+        days_remaining(value, df, doc) {
+            return tenant_days_remaining(doc.subscription_end_date) ?? "";
         },
     },
 };

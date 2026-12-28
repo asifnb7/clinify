@@ -1,0 +1,14 @@
+{
+    "doctype": "Page",
+    "name": "tenant-analytics",
+    "module": "Clinify",
+    "page_name": "tenant-analytics",
+    "title": "Tenant Analytics",
+    "standard": "Yes",
+    "system_page": 0,
+    "roles": [
+        {
+            "role": "System Manager"
+        }
+    ]
+}
