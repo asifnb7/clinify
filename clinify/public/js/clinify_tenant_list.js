@@ -519,6 +519,13 @@ frappe.listview_settings["Clinify Tenant"] = {
          * ------------------------------------------------------------
          */
         listview.page.add_inner_button(
+            __("Tenant Analytics"),
+            () => {
+                frappe.set_route("tenant-analytics");
+            }
+        );
+
+        listview.page.add_inner_button(
             __("Columns"),
             () => {
                 const dialog = new frappe.ui.Dialog({
@@ -1275,6 +1282,29 @@ frappe.listview_settings["Clinify Tenant"] = {
         `;
 
         document.head.appendChild(style);
+
+        /*
+         * Keep Tenant Registry layout CSS scoped to the Tenant List route.
+         * Frappe is an SPA, so this style element can survive navigation
+         * to other List pages. Disable it whenever the active route is not
+         * the Clinify Tenant list.
+         */
+        const sync_tenant_registry_style = () => {
+            const route = document.body?.getAttribute("data-route") || "";
+            style.media = route.startsWith("List/Clinify Tenant")
+                ? ""
+                : "not all";
+        };
+
+        sync_tenant_registry_style();
+
+        const tenant_registry_route_observer =
+            new MutationObserver(sync_tenant_registry_style);
+
+        tenant_registry_route_observer.observe(document.body, {
+            attributes: true,
+            attributeFilter: ["data-route"],
+        });
     },
 
     formatters: {
