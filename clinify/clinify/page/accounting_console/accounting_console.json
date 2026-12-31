@@ -1,0 +1,9 @@
+{
+ "doctype": "Page",
+ "module": "Clinify",
+ "name": "accounting-console",
+ "page_name": "accounting-console",
+ "roles": [],
+ "standard": "Yes",
+ "title": "Accounting Console"
+}

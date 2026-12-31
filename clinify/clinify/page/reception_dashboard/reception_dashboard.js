@@ -13,6 +13,7 @@ frappe.pages["reception-dashboard"].on_page_load = function (wrapper) {
         { label: "Reception", route: "reception-dashboard", icon: "users" },
         { label: "Doctor", route: "doctor", icon: "user" },
         { label: "Accounting", route: "accounting", icon: "accounting" },
+        { label: "Accounting Console", route: "accounting-console", icon: "money" },
         { label: "Billing", route: "billing", icon: "money" },
         { label: "Laboratory", route: "laboratory", icon: "lab" },
         { label: "Pharmacy", route: "pharmacy", icon: "medicine" },
