@@ -5118,6 +5118,12 @@
     "parentfield": "roles",
     "parenttype": "Workspace",
     "role": "System Manager"
+   },
+   {
+       "parent": "Accounting",
+       "parentfield": "roles",
+       "parenttype": "Workspace",
+       "role": "Clinify Clinic Admin"
    }
   ],
   "sequence_id": 2.0,
